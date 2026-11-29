@@ -1,0 +1,497 @@
+<title>Skyrim Dragons Souls</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one dark "ash and ember" column; a gold thread runs down the left edge like a bonfire path, sections hang off it. Single deliberate dark look taken from the SDS logo and launcher. */
+:root{
+  --ink:#0e0c0a;        /* page ground, warm soot */
+  --ash:#18140f;        /* raised surfaces */
+  --ash-2:#221c15;
+  --bone:#eadfc8;       /* parchment text, from the logo letters */
+  --muted:#a39580;
+  --gold:#cfa868;       /* logo gold */
+  --gold-dim:#8a6e43;
+  --ember:#e2843f;      /* bonfire */
+  --line:rgba(207,168,104,.22);
+  /* weapon HUD colours (one per weapon, as in SDSCombatHUD) */
+  --w-spear:#5c9cf0; --w-battleaxe:#e0483c; --w-katana:#b3202d; --w-dagger:#6fd3ff;
+  --w-ugs:#e8c15a; --w-mace:#a9bccf; --w-axe:#f0a23a; --w-rapier:#b07ef0;
+  --f-display:"Forum","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-body);font-size:18px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+p{margin:0}
+
+/* language switching: paired spans */
+:root[data-lang="en"] .ru,:root:not([data-lang="en"]) .en{display:none!important}
+
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:rgba(14,12,10,.92)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(14,12,10,.86);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+.mark{font-family:var(--f-display);font-size:22px;color:var(--bone);text-decoration:none;letter-spacing:.14em;white-space:nowrap}
+.mark b{color:var(--gold);font-weight:400}
+nav.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav.links a{color:var(--muted);text-decoration:none;font-size:15px;letter-spacing:.04em}
+nav.links a:hover{color:var(--bone)}
+.lang{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:var(--muted);font-family:var(--f-mono);font-size:13px;padding:5px 10px;cursor:pointer;letter-spacing:.08em}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+@media (max-width:760px){nav.links{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse 60% 70% at 50% 62%,rgba(226,132,63,.20),transparent 70%),var(--ink)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:40px 56px;gap:22px}
+.hero img.logo{width:min(560px,92%);height:auto;filter:drop-shadow(0 6px 30px rgba(0,0,0,.7))}
+.tagline{font-family:var(--f-display);font-size:clamp(24px,3.4vw,34px);line-height:1.25;max-width:22ch;color:var(--bone)}
+.sub{color:var(--muted);max-width:56ch}
+.release{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;align-items:baseline;font-family:var(--f-mono);font-size:14px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.release strong{color:var(--gold);font-weight:500}
+.release .count{color:var(--ember)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid var(--gold);color:var(--bone);text-decoration:none;
+  font-family:var(--f-display);font-size:19px;letter-spacing:.06em;background:rgba(207,168,104,.06);transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{background:var(--ash-2);color:var(--bone)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* sections along the thread */
+main{position:relative}
+section.s{padding-block:72px;border-bottom:1px solid var(--line)}
+.s-head{display:grid;grid-template-columns:180px 1fr;gap:12px 40px;margin-bottom:40px;align-items:start}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);padding-top:14px;position:relative}
+.eyebrow::before{content:"";display:block;width:9px;height:9px;transform:rotate(45deg);background:var(--ember);box-shadow:0 0 12px var(--ember);margin-bottom:12px}
+.s-head h2{font-size:clamp(32px,4.6vw,50px);line-height:1.08}
+.s-head p{grid-column:2;color:var(--muted);max-width:62ch}
+@media (max-width:760px){.s-head{grid-template-columns:1fr}.s-head p{grid-column:1}.eyebrow{padding-top:0}}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.pillar{background:var(--ink);padding:28px 26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pillar h3{font-size:25px;color:var(--gold)}
+.pillar p{color:var(--bone);opacity:.86;font-size:17px}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.stat{border-top:1px solid var(--gold-dim);padding-top:12px;min-width:0}
+.stat .n{font-family:var(--f-display);font-size:48px;line-height:1;color:var(--bone);font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:15px;margin-top:6px}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* bosses */
+.bosses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.boss{background:linear-gradient(180deg,var(--ash),var(--ink));border:1px solid var(--line);padding:22px 20px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.boss .tier{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+.boss .tier.soon{color:var(--muted)}
+.boss h3{font-size:24px;line-height:1.15}
+.boss .where{font-size:15px;color:var(--gold-dim);font-style:italic}
+.boss p.d{font-size:16px;color:var(--bone);opacity:.82}
+.boss-note{margin-top:22px;color:var(--muted);font-size:16px;max-width:70ch}
+
+/* combat features */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.feat .f{min-width:0;display:flex;flex-direction:column;gap:8px}
+.feat h3{font-size:26px;color:var(--bone)}
+.feat h3 small{font-family:var(--f-mono);font-size:12px;color:var(--gold-dim);letter-spacing:.12em;display:block;text-transform:uppercase;margin-bottom:4px}
+.feat p{color:var(--muted);font-size:17px}
+@media (max-width:760px){.feat{grid-template-columns:1fr}}
+
+/* poise states */
+.poise{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-family:var(--f-mono);font-size:13px;letter-spacing:.04em}
+.poise span{padding:4px 10px;border:1px solid var(--line);color:var(--bone)}
+.poise span.on{border-color:var(--ember);color:var(--ember)}
+.poise i{color:var(--gold-dim);font-style:normal}
+
+/* weapons */
+.weapons-title{font-size:30px;margin:64px 0 8px}
+.weapons-sub{color:var(--muted);margin-bottom:24px;max-width:66ch}
+.weapons{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.wpn{--c:var(--gold);border:1px solid var(--line);border-top:3px solid var(--c);background:var(--ash);padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.wpn .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.wpn h4{font-family:var(--f-display);font-weight:400;font-size:22px;margin:0}
+.wpn p{font-size:15.5px;color:var(--muted);line-height:1.5}
+.wpn.wip{border-top-color:var(--line);opacity:.7}
+.wpn.wip .k{color:var(--muted)}
+
+/* world list */
+.world{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 40px}
+.world .f{min-width:0;display:flex;flex-direction:column;gap:8px}
+.world h3{font-size:24px;color:var(--gold)}
+.world p{color:var(--bone);opacity:.84;font-size:17px}
+@media (max-width:900px){.world{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.world{grid-template-columns:1fr}}
+.darksoul{margin-top:48px;border:1px solid var(--ember);background:linear-gradient(90deg,rgba(226,132,63,.10),transparent 70%);padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:start}
+.darksoul h3{font-size:28px;color:var(--ember);white-space:nowrap}
+.darksoul ul{margin:0;padding-left:18px;color:var(--bone);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;font-size:17px}
+@media (max-width:760px){.darksoul{grid-template-columns:1fr}.darksoul ul{grid-template-columns:1fr}}
+
+/* roadmap */
+.road{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.road::before{content:"";position:absolute;left:83px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.road li{display:grid;grid-template-columns:70px 28px 1fr;gap:0 0;padding-block:16px;align-items:start}
+.road .v{font-family:var(--f-display);font-size:30px;line-height:1;color:var(--muted);text-align:right;padding-right:6px}
+.road .dot{width:11px;height:11px;transform:rotate(45deg);border:1px solid var(--gold-dim);background:var(--ink);margin:9px 0 0 8px;position:relative}
+.road li.now .dot{background:var(--ember);border-color:var(--ember);box-shadow:0 0 14px var(--ember)}
+.road li.now .v{color:var(--bone)}
+.road .body{min-width:0;padding-left:16px}
+.road h3{font-size:22px;color:var(--bone)}
+.road p{color:var(--muted);font-size:16.5px}
+.road .pill{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--ember);padding:2px 7px;margin-left:8px;vertical-align:4px}
+
+/* install */
+.install{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+@media (max-width:860px){.install{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:18px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(st);font-family:var(--f-display);font-size:26px;color:var(--gold);border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center}
+.steps h3{font-size:21px;margin-bottom:2px}
+.steps p{color:var(--muted);font-size:16.5px}
+.req{border:1px solid var(--line);background:var(--ash);padding:22px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.req h3{font-size:24px;color:var(--gold)}
+.req dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}
+.req dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dim);padding-top:3px}
+.req dd{margin:0;color:var(--bone);min-width:0}
+.req .warn{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
+footer{padding-block:48px 56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer .fine{color:var(--muted);font-size:14px;max-width:60ch}
+footer .fine code{font-family:var(--f-mono);font-size:13px;color:var(--gold-dim)}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">S<b>·</b>D<b>·</b>S</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about"><span class="ru">О сборке</span><span class="en">About</span></a>
+      <a href="#bosses"><span class="ru">Боссы</span><span class="en">Bosses</span></a>
+      <a href="#combat"><span class="ru">Бой</span><span class="en">Combat</span></a>
+      <a href="#world"><span class="ru">Мир</span><span class="en">World</span></a>
+      <a href="#roadmap"><span class="ru">Дорога к 1.0</span><span class="en">Roadmap</span></a>
+      <a href="#install"><span class="ru">Установка</span><span class="en">Install</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ru" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="logo" src="logo.webp" width="900" height="583" alt="The Elder Scrolls V: Skyrim — Dragons Souls">
+    <p class="sub">
+      <span class="ru">Сборка модов для Skyrim SE: боссы в стиле Dark Souls и Elden Ring, новая боевая система, костры и контракты. Ставится через свой лаунчер.</span>
+      <span class="en">A Skyrim SE modlist: Dark Souls and Elden Ring style bosses, a new combat system, bonfires and contracts. Installs through its own launcher.</span>
+    </p>
+    <div class="release">
+      <span><span class="ru">Версия</span><span class="en">Version</span> <strong>0.6 Beta</strong></span>
+      <span><span class="ru">Релиз</span><span class="en">Release</span> <strong><span class="ru">12 декабря 2026</span><span class="en">12 December 2026</span></strong></span>
+      <span class="count" id="countdown"></span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://discord.gg/3CnkuDwNAS" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+        <span class="ru">Discord</span><span class="en">Discord</span>
+      </a>
+      <a class="btn ghost" href="#install"><span class="ru">Как установить</span><span class="en">How to install</span></a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ABOUT -->
+  <section class="s" id="about">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="eyebrow"><span class="ru">О сборке</span><span class="en">About</span></div>
+        <h2><span class="ru">Что это</span><span class="en">What it is</span></h2>
+        <p><span class="ru">У каждой сюжетной линии (основная, Dawnguard, Dragonborn) будут свои боссы. Каждый патч добавляет одну ветку навыков игрока.</span><span class="en">Each storyline (main quest, Dawnguard, Dragonborn) gets its own bosses. Each patch adds one branch of player skills.</span></p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3><span class="ru">Боссы</span><span class="en">Bosses</span></h3>
+          <p><span class="ru">Новые мувсеты на MCO/BFCO, туманные врата перед аренами, бои с двумя боссами сразу. Есть свои боссы и переделанные ванильные.</span><span class="en">New movesets on MCO/BFCO, fog gates before arenas, fights against two bosses at once. Both new bosses and reworked vanilla ones.</span></p>
+        </div>
+        <div class="pillar">
+          <h3><span class="ru">Оружие</span><span class="en">Weapons</span></h3>
+          <p><span class="ru">У каждого оружия ближнего боя своя ветка и три связанных умения: бафф последней лёгкой атаки, бафф последней силовой и особая атака.</span><span class="en">Every melee weapon has its own tree and three linked skills: a buff on the last light attack, a buff on the last power attack, and a special attack.</span></p>
+        </div>
+        <div class="pillar">
+          <h3><span class="ru">Мир</span><span class="en">World</span></h3>
+          <p><span class="ru">Новый старт, хаб с торговцами, костры для отдыха и перемещения, доски контрактов в городах.</span><span class="en">A new start, a hub with merchants, bonfires for resting and travel, contract boards in cities.</span></p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">69</div><div class="l"><span class="ru">боссов: 32 великих и 37 малых</span><span class="en">bosses: 32 grand, 37 lesser</span></div></div>
+        <div class="stat"><div class="n">5</div><div class="l"><span class="ru">тиров силы у мобов, по уровню зоны</span><span class="en">enemy power tiers, by zone level</span></div></div>
+        <div class="stat"><div class="n">11</div><div class="l"><span class="ru">категорий драугров со своей экипировкой</span><span class="en">draugr kinds with their own gear</span></div></div>
+        <div class="stat"><div class="n">6</div><div class="l"><span class="ru">ступеней закалки, до «Легендарного»</span><span class="en">tempering grades, up to Legendary</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOSSES -->
+  <section class="s" id="bosses">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="eyebrow"><span class="ru">Боссы</span><span class="en">Bosses</span></div>
+        <h2><span class="ru">Кто уже есть</span><span class="en">Who is in</span></h2>
+        <p><span class="ru">Сейчас готовы боссы Dawnguard и акавирские боссы хаба. Боссы основного сюжета и Dragonborn появятся в следующих версиях.</span><span class="en">Dawnguard bosses and the Akaviri hub bosses are in. Main-quest and Dragonborn bosses come in later versions.</span></p>
+      </div>
+      <div class="bosses">
+        <article class="boss">
+          <div class="tier"><span class="ru">Первый бой</span><span class="en">First fight</span></div>
+          <h3><span class="ru">Акавирский страж</span><span class="en">Akaviri Guardian</span></h3>
+          <div class="where"><span class="ru">Врата Ремана</span><span class="en">Reman's Gate</span></div>
+          <p class="d"><span class="ru">Первый обязательный босс в начале игры.</span><span class="en">The first mandatory boss at the start of the game.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier">Dawnguard</div>
+          <h3><span class="ru">Харкон</span><span class="en">Harkon</span></h3>
+          <div class="where"><span class="ru">Замок Волкихар</span><span class="en">Castle Volkihar</span></div>
+          <p class="d"><span class="ru">Финальный босс Dawnguard. Сражается с крыльями.</span><span class="en">Final boss of Dawnguard. Fights with wings.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier"><span class="ru">Дуэт</span><span class="en">Duet</span></div>
+          <h3><span class="ru">Братья Голдуры</span><span class="en">The Gauldur Brothers</span></h3>
+          <div class="where"><span class="ru">Скала Водосбора</span><span class="en">Reachwater Rock</span></div>
+          <p class="d"><span class="ru">Три брата с общей полоской здоровья. Атакует один, остальные ждут очереди.</span><span class="en">Three brothers share one health bar. One attacks, the others wait their turn.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier"><span class="ru">Акавири</span><span class="en">Akaviri</span></div>
+          <h3><span class="ru">Мерена — клинок ветра</span><span class="en">Merena, Blade of the Wind</span></h3>
+          <div class="where"><span class="ru">Клоны из ветра</span><span class="en">Wind clones</span></div>
+          <p class="d"><span class="ru">Быстрые атаки и клоны из ветра.</span><span class="en">Fast attacks and wind clones.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier"><span class="ru">Акавири</span><span class="en">Akaviri</span></div>
+          <h3><span class="ru">Оршдан Драконьей Стражи</span><span class="en">Orshdan of the Dragonguard</span></h3>
+          <div class="where"><span class="ru">Вершина Велкинспайра</span><span class="en">Velkinspire summit</span></div>
+          <p class="d"><span class="ru">Бой в стиле Гэнитиро на вершине башни.</span><span class="en">A Genichiro-style fight at the top of the tower.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier"><span class="ru">Акавири</span><span class="en">Akaviri</span></div>
+          <h3><span class="ru">Генерал Кенсей</span><span class="en">General Kensei</span></h3>
+          <div class="where"><span class="ru">Память Ремана, за запечатанной дверью</span><span class="en">Memory of Reman, behind the sealed door</span></div>
+          <p class="d"><span class="ru">Финальный босс акавирской линии хаба.</span><span class="en">Final boss of the Akaviri hub line.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier"><span class="ru">Акавири</span><span class="en">Akaviri</span></div>
+          <h3><span class="ru">Хранитель святилища Малус</span><span class="en">Sanctuary Keeper Malus</span></h3>
+          <div class="where"><span class="ru">Дворец Савириен-Чорака</span><span class="en">Palace of Savirien-Chorak</span></div>
+          <p class="d"><span class="ru">Босс акавирских руин.</span><span class="en">Boss of the Akaviri ruins.</span></p>
+        </article>
+        <article class="boss">
+          <div class="tier soon"><span class="ru">0.7 · в работе</span><span class="en">0.7 · in progress</span></div>
+          <h3><span class="ru">Бледная леди и Снежный король</span><span class="en">The Pale Lady and the Snow King</span></h3>
+          <div class="where"><span class="ru">Морозная Мгла и башня Мзарка</span><span class="en">Frostmere and Mzark's tower</span></div>
+          <p class="d"><span class="ru">Переработка квеста «Бледная леди»: три босса.</span><span class="en">A rework of the Pale Lady quest with three bosses.</span></p>
+        </article>
+      </div>
+      <p class="boss-note"><span class="ru">Босс бьёт в 1,3 раза сильнее и имеет в 4 раза больше здоровья, чем обычный враг того же тира.</span><span class="en">A boss hits 1.3× harder and has 4× the health of a regular enemy of the same tier.</span></p>
+    </div>
+  </section>
+
+  <!-- COMBAT -->
+  <section class="s" id="combat">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="eyebrow"><span class="ru">Бой</span><span class="en">Combat</span></div>
+        <h2><span class="ru">Боевая система</span><span class="en">Combat system</span></h2>
+        <p><span class="ru">Всё ниже работает в нашем SKSE-плагине SDSCombat. Он заменил loki_POISE, TCB и NPC Target Lock.</span><span class="en">Everything below runs in our SKSE plugin SDSCombat. It replaces loki_POISE, TCB and NPC Target Lock.</span></p>
+      </div>
+      <div class="feat">
+        <div class="f">
+          <h3><small>Poise</small><span class="ru">Концентрация</span><span class="en">Poise</span></h3>
+          <p><span class="ru">Когда концентрация врага падает до нуля, он оглушён и восстанавливается, потом получает короткий иммунитет. Идеальный блок полностью гасит урон по концентрации.</span><span class="en">When an enemy's poise hits zero they are staggered, recover, then get a short immunity. A perfect block cancels poise damage completely.</span></p>
+          <div class="poise" aria-label="Poise states"><span class="on"><span class="ru">Концентрация</span><span class="en">Poise</span></span><i>→</i><span><span class="ru">Восстановление</span><span class="en">Recovery</span></span><i>→</i><span><span class="ru">Иммунитет</span><span class="en">Immunity</span></span></div>
+        </div>
+        <div class="f">
+          <h3><small>Crit</small><span class="ru">Криты в процентах</span><span class="en">Percent crits</span></h3>
+          <p><span class="ru">Крит добавляет процент к удару, по умолчанию 50 %. Перки увеличивают этот процент. Луки тоже критуют.</span><span class="en">A crit adds a percentage to the hit, 50 % by default. Perks raise it. Bows can crit too.</span></p>
+        </div>
+        <div class="f">
+          <h3><small>Elden Ring</small><span class="ru">Поведение боссов</span><span class="en">Boss behaviour</span></h3>
+          <p><span class="ru">Боссы поворачиваются за игроком во время атаки, а рывки подстраиваются под расстояние до него.</span><span class="en">Bosses turn to follow the player during attacks, and lunges adjust to the distance.</span></p>
+        </div>
+        <div class="f">
+          <h3><small>HUD</small><span class="ru">Боевой HUD</span><span class="en">Combat HUD</span></h3>
+          <p><span class="ru">У каждого оружия свои значки зарядов и свой цвет. Положение значков настраивается в игре.</span><span class="en">Each weapon has its own charge icons and colour. Icon positions can be changed in game.</span></p>
+        </div>
+      </div>
+
+      <h3 class="weapons-title"><span class="ru">Ветки оружия</span><span class="en">Weapon trees</span></h3>
+      <p class="weapons-sub"><span class="ru">У каждого оружия своя ветка перков и своя механика. Цвет карточки совпадает с цветом оружия в HUD.</span><span class="en">Each weapon has its own perk tree and mechanic. The card colour matches the weapon's HUD colour.</span></p>
+      <div class="weapons">
+        <div class="wpn" style="--c:var(--w-spear)"><span class="k"><span class="ru">Копьё · стойка</span><span class="en">Spear · stance</span></span><h4><span class="ru">Лунная стойка</span><span class="en">Lunar Stance</span></h4><p><span class="ru">Механика стойки.</span><span class="en">Stance mechanic.</span></p></div>
+        <div class="wpn" style="--c:var(--w-battleaxe)"><span class="k"><span class="ru">Секира · кровь</span><span class="en">Battleaxe · bleed</span></span><h4><span class="ru">Кровавая баня</span><span class="en">Bloodbath</span></h4><p><span class="ru">Кровотечение до трёх стадий.</span><span class="en">Bleeding in up to three stages.</span></p></div>
+        <div class="wpn" style="--c:var(--w-katana)"><span class="k"><span class="ru">Катана · кровь</span><span class="en">Katana · bleed</span></span><h4><span class="ru">Кровавая река</span><span class="en">River of Blood</span></h4><p><span class="ru">Семь стадий и взрыв на максимуме.</span><span class="en">Seven stages and a burst at the top.</span></p></div>
+        <div class="wpn" style="--c:var(--w-dagger)"><span class="k"><span class="ru">Кинжал · криты</span><span class="en">Dagger · crits</span></span><h4><span class="ru">Превосходство</span><span class="en">Supremacy</span></h4><p><span class="ru">До 5 зарядов по 30 с, каждый +30 % к криту. Особая атака всегда критует.</span><span class="en">Up to 5 charges, 30 s each, +30 % crit per charge. The special always crits.</span></p></div>
+        <div class="wpn" style="--c:var(--w-ugs)"><span class="k"><span class="ru">Сверхтяжёлый меч · заряды</span><span class="en">Ultra greatsword · charges</span></span><h4><span class="ru">Сокрушение</span><span class="en">Crush</span></h4><p><span class="ru">До 3 зарядов, силовой добивающий удар, −30 % к цене выносливости.</span><span class="en">Up to 3 charges, a power finisher, −30 % stamina cost.</span></p></div>
+        <div class="wpn" style="--c:var(--w-mace)"><span class="k"><span class="ru">Булава · броня</span><span class="en">Mace · armour</span></span><h4><span class="ru">Крепость и Таран</span><span class="en">Fortress and Ram</span></h4><p><span class="ru">Копит до 5 зарядов брони. Особая атака тратит их и снижает броню цели.</span><span class="en">Stacks up to 5 armour charges. The special attack spends them and lowers the target's armour.</span></p></div>
+        <div class="wpn" style="--c:var(--w-axe)"><span class="k"><span class="ru">Топор</span><span class="en">Axe</span></span><h4><span class="ru">Своя ветка</span><span class="en">Own tree</span></h4><p><span class="ru">Три связанных умения по общему шаблону оружия.</span><span class="en">Three linked skills on the common weapon template.</span></p></div>
+        <div class="wpn" style="--c:var(--w-rapier)"><span class="k"><span class="ru">Рапира</span><span class="en">Rapier</span></span><h4><span class="ru">Своя ветка</span><span class="en">Own tree</span></h4><p><span class="ru">Три связанных умения по общему шаблону оружия.</span><span class="en">Three linked skills on the common weapon template.</span></p></div>
+        <div class="wpn wip"><span class="k"><span class="ru">Меч · в работе</span><span class="en">Sword · in progress</span></span><h4><span class="ru">Темп</span><span class="en">Tempo</span></h4><p><span class="ru">Быстрый ритм атак. Название и детали могут поменяться.</span><span class="en">A fast attack rhythm. Name and details may change.</span></p></div>
+        <div class="wpn wip"><span class="k"><span class="ru">Двуручный меч · в работе</span><span class="en">Greatsword · in progress</span></span><h4><span class="ru">Размах</span><span class="en">Sweep</span></h4><p><span class="ru">Широкие удары по нескольким врагам. Название и детали могут поменяться.</span><span class="en">Wide swings that hit several enemies. Name and details may change.</span></p></div>
+        <div class="wpn wip"><span class="k"><span class="ru">Боевой молот · в работе</span><span class="en">Warhammer · in progress</span></span><h4><span class="ru">Оглушение</span><span class="en">Stagger</span></h4><p><span class="ru">Сильнее всех сбивает концентрацию и бьёт по оглушённым.</span><span class="en">Breaks poise hardest and punishes staggered enemies.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD -->
+  <section class="s" id="world">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="eyebrow"><span class="ru">Мир</span><span class="en">World</span></div>
+        <h2><span class="ru">Что есть в игре</span><span class="en">What is in the game</span></h2>
+        <p><span class="ru">Игра начинается у Старой Гавани: короткое обучение, первый босс, потом обычный путь к Хелгену.</span><span class="en">The game starts at the old Sky Haven: a short tutorial, the first boss, then the usual road to Helgen.</span></p>
+      </div>
+      <div class="world">
+        <div class="f"><h3><span class="ru">Костры</span><span class="en">Bonfires</span></h3><p><span class="ru">Отдых восстанавливает здоровье, энергию и зелья. У костра можно перемещаться к другим кострам, прокачиваться и сохраняться.</span><span class="en">Resting restores health, energy and potions. At a bonfire you can travel to other bonfires, level up and save.</span></p></div>
+        <div class="f"><h3><span class="ru">Хаб</span><span class="en">Hub</span></h3><p><span class="ru">Место, куда всегда можно вернуться: кузнец, алхимик, маг, торговец и тренировочный манекен.</span><span class="en">A place you can always return to: a smith, an alchemist, a mage, a merchant and a training dummy.</span></p></div>
+        <div class="f"><h3><span class="ru">Контракты</span><span class="en">Contracts</span></h3><p><span class="ru">Доски заказов в городах, как в «Ведьмаке». Каждый заказ — отдельный квест.</span><span class="en">Job boards in cities, like in The Witcher. Each job is its own quest.</span></p></div>
+        <div class="f"><h3><span class="ru">Кузнец</span><span class="en">The forge</span></h3><p><span class="ru">Новое меню улучшения: шесть ступеней закалки за золото и материалы.</span><span class="en">A new upgrade menu: six tempering grades for gold and materials.</span></p></div>
+        <div class="f"><h3><span class="ru">Меню перков</span><span class="en">Perk menu</span></h3><p><span class="ru">Новое меню прокачки со своими созвездиями вместо ванильного.</span><span class="en">A new levelling menu with its own constellations, replacing the vanilla one.</span></p></div>
+        <div class="f"><h3><span class="ru">Тиры врагов</span><span class="en">Enemy tiers</span></h3><p><span class="ru">Драугры и бандиты делятся на 5 тиров по уровню зоны. Чем выше тир, тем лучше их снаряжение.</span><span class="en">Draugr and bandits come in 5 tiers by zone level. Higher tiers have better gear.</span></p></div>
+      </div>
+      <div class="darksoul">
+        <h3><span class="ru">Режим «Тёмная душа»</span><span class="en">Dark Soul mode</span></h3>
+        <ul>
+          <li><span class="ru">Сохранение только у костров</span><span class="en">Save only at bonfires</span></li>
+          <li><span class="ru">Путешествия только между кострами</span><span class="en">Travel only between bonfires</span></li>
+          <li><span class="ru">Прокачка только у костра</span><span class="en">Level up only at a bonfire</span></li>
+          <li><span class="ru">Зелья в бою не восполняются</span><span class="en">Potions don't refill in combat</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="s" id="roadmap">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="eyebrow"><span class="ru">Дорога к 1.0</span><span class="en">Roadmap</span></div>
+        <h2><span class="ru">Одна ветка механик за патч</span><span class="en">One mechanics branch per patch</span></h2>
+        <p><span class="ru">Каждое обновление требует новой игры: сборка меняется глубоко, и старые сохранения не переносятся.</span><span class="en">Every update needs a new game: the changes go deep and old saves do not carry over.</span></p>
+      </div>
+      <ol class="road">
+        <li class="now"><span class="v">0.6</span><span class="dot"></span><div class="body"><h3><span class="ru">Ближний бой</span><span class="en">Melee</span><span class="pill">Beta</span></h3><p><span class="ru">Все ветки оружия ближнего боя, новая концентрация, дуэты боссов, контракты, кузнец, меню перков, лаунчер. Выходит 12 декабря.</span><span class="en">Every melee tree, the new poise, boss duets, contracts, the forge, the perk menu and the launcher. Out on 12 December.</span></p></div></li>
+        <li><span class="v">0.7</span><span class="dot"></span><div class="body"><h3><span class="ru">Снежный король</span><span class="en">The Snow King</span></h3><p><span class="ru">Квест «Бледной леди», играбельный лучник и ветка зачарования.</span><span class="en">The Pale Lady quest, a playable archer and the enchanting tree.</span></p></div></li>
+        <li><span class="v">0.8</span><span class="dot"></span><div class="body"><h3>Dragonborn</h3><p><span class="ru">Боссы Солстхейма и доска контрактов в Вороньей Скале.</span><span class="en">Solstheim bosses and a contract board in Raven Rock.</span></p></div></li>
+        <li><span class="v">0.9</span><span class="dot"></span><div class="body"><h3><span class="ru">Магия</span><span class="en">Magic</span></h3><p><span class="ru">Переработка магии, боссы основного сюжета и общий проход по балансу.</span><span class="en">A magic rework, main-quest bosses and a full balance pass.</span></p></div></li>
+        <li><span class="v">1.0</span><span class="dot"></span><div class="body"><h3><span class="ru">Три сюжета</span><span class="en">Three storylines</span></h3><p><span class="ru">Все три линии заполнены боссами. Ближний бой, стрельба и магия готовы, есть руководство игрока.</span><span class="en">All three storylines filled with bosses. Melee, archery and magic done, with a player guide.</span></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="s" id="install">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="eyebrow"><span class="ru">Установка</span><span class="en">Install</span></div>
+        <h2><span class="ru">Как поставить</span><span class="en">How to install</span></h2>
+        <p><span class="ru">Лаунчер скачивает сборку, копирует игру из Steam, понижает её до версии 1.5.97 и настраивает Mod Organizer.</span><span class="en">The launcher downloads the build, copies the game from Steam, downgrades it to 1.5.97 and sets up Mod Organizer.</span></p>
+      </div>
+      <div class="install">
+        <ol class="steps">
+          <li><div><h3><span class="ru">Скачай лаунчер</span><span class="en">Get the launcher</span></h3><p><span class="ru">Ссылка есть в нашем Discord.</span><span class="en">The link is in our Discord.</span></p></div></li>
+          <li><div><h3><span class="ru">Выбери сборку</span><span class="en">Pick a build</span></h3><p><span class="ru">С графическим пакетом или без него. ENB или Community Shaders можно переключить в лаунчере.</span><span class="en">With or without the graphics pack. ENB or Community Shaders can be switched in the launcher.</span></p></div></li>
+          <li><div><h3><span class="ru">Скачай</span><span class="en">Download</span></h3><p><span class="ru">Загрузку можно поставить на паузу, после обрыва она продолжится. Повреждённые файлы скачаются заново.</span><span class="en">Downloads can be paused and resume after a drop. Damaged files are downloaded again.</span></p></div></li>
+          <li><div><h3><span class="ru">Играй</span><span class="en">Play</span></h3><p><span class="ru">Кнопка «Играть» запускает игру. Если сборка уже стоит, лаунчер её найдёт.</span><span class="en">“Play” starts the game. If the build is already installed, the launcher finds it.</span></p></div></li>
+        </ol>
+        <aside class="req">
+          <h3><span class="ru">Что нужно</span><span class="en">Requirements</span></h3>
+          <dl>
+            <dt><span class="ru">Игра</span><span class="en">Game</span></dt>
+            <dd><span class="ru">Skyrim Special Edition в Steam. Нужную версию 1.5.97 лаунчер ставит сам.</span><span class="en">Skyrim Special Edition on Steam. The launcher sets up version 1.5.97 itself.</span></dd>
+            <dt><span class="ru">Язык</span><span class="en">Language</span></dt>
+            <dd><span class="ru">Русский текст, английская озвучка. Нужен файл <code>Voices_en0.bsa</code>.</span><span class="en">Russian text, English voices. You need <code>Voices_en0.bsa</code>.</span></dd>
+            <dt><span class="ru">Место</span><span class="en">Disk</span></dt>
+            <dd><span class="ru">В отдельную папку или в папку игры.</span><span class="en">A separate folder or the game folder.</span></dd>
+          </dl>
+          <p class="warn"><span class="ru">Сборка работает только на версии 1.5.97. Версию AE поддерживать не планируем.</span><span class="en">The build runs on 1.5.97 only. There are no plans to support AE.</span></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cta">
+      <a class="btn" href="https://discord.gg/3CnkuDwNAS" target="_blank" rel="noopener">Discord</a>
+      <a class="btn ghost" href="https://boosty.to/cultskyrim" target="_blank" rel="noopener">Boosty</a>
+    </div>
+    <p class="fine"><span class="ru">Skyrim Dragons Souls — фанатская сборка модов. The Elder Scrolls и Skyrim принадлежат Bethesda Softworks. Моды распространяются с разрешения их авторов.</span><span class="en">Skyrim Dragons Souls is a fan modlist. The Elder Scrolls and Skyrim belong to Bethesda Softworks. Mods are redistributed with their authors' permission.</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',l);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+    try{localStorage.setItem('sds-lang',l)}catch(e){}
+    tick();
+  }
+  var saved=null;try{saved=localStorage.getItem('sds-lang')}catch(e){}
+  var nav=(navigator.language||'ru').toLowerCase();
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+
+  // countdown to 12 Dec 2026
+  function plural(n,f){var a=n%10,b=n%100;return (a===1&&b!==11)?f[0]:(a>=2&&a<=4&&(b<10||b>=20))?f[1]:f[2]}
+  function tick(){
+    var el=document.getElementById('countdown');
+    var t=new Date(2026,11,12),now=new Date();
+    var d=Math.ceil((t-now)/864e5);
+    var en=root.getAttribute('data-lang')==='en';
+    if(d>1) el.textContent=en?('in '+d+' days'):('через '+d+' '+plural(d,['день','дня','дней']));
+    else if(d===1) el.textContent=en?'tomorrow':'завтра';
+    else if(d===0) el.textContent=en?'today':'сегодня';
+    else el.textContent=en?'out now':'уже вышла';
+  }
+  setLang(saved||(nav.indexOf('ru')===0||nav.indexOf('uk')===0||nav.indexOf('be')===0?'ru':'en'));
+
+  // embers, as in the launcher
+  var c=document.getElementById('embers'),x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W,H,P=[];
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=c.getBoundingClientRect(),was=W;W=r.width;H=r.height;if(!was&&W)P.forEach(function(p){spawn(p,true)});c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function spawn(p,init){p.x=Math.random()*W;p.y=init?Math.random()*H:H+10;p.r=.6+Math.random()*1.8;p.vy=.25+Math.random()*.7;p.vx=(Math.random()-.5)*.3;p.a=.3+Math.random()*.7;p.ph=Math.random()*6.28;return p}
+  size();for(var i=0;i<70;i++)P.push(spawn({},true));
+  function draw(t){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      if(!still){p.y-=p.vy;p.x+=p.vx+Math.sin(t/900+p.ph)*.25;if(p.y<-10)spawn(p,false)}
+      var fl=.6+.4*Math.sin(t/300+p.ph*3);
+      var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
+      g.addColorStop(0,'rgba(255,190,110,'+(p.a*fl)+')');g.addColorStop(.35,'rgba(226,132,63,'+(p.a*fl*.5)+')');g.addColorStop(1,'rgba(226,132,63,0)');
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*5,0,6.283);x.fill();
+    }
+    if(!still)requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',size);
+  requestAnimationFrame(draw);
+})();
+</script>
