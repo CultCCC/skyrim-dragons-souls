@@ -3,7 +3,7 @@
 #   .\tools\publish.ps1 -Patchnotes   site + patch notes
 param([switch]$Patchnotes)
 $ErrorActionPreference = 'Stop'
-Set-Location (Split-Path $PSScriptRoot -Parent)
+Set-Location -LiteralPath ([System.IO.Path]::GetDirectoryName($PSScriptRoot))
 if ($Patchnotes) { python tools\build.py } else { python tools\build.py --no-patchnotes }
 if ($LASTEXITCODE -ne 0) { throw 'build failed' }
 git add -A
