@@ -1,0 +1,22 @@
+:root{--ink:#0e0c0a;--ash:#18140f;--ash-2:#221c15;--bone:#eadfc8;--muted:#a39580;--gold:#cfa868;--gold-dim:#8a6e43;--ember:#e2843f;--line:rgba(207,168,104,.22);--ok:#7fbf6a;--bad:#e0604c;
+--f-display:"Forum",Georgia,serif;--f-body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.5 var(--f-body)}
+a{color:var(--gold)}
+button,.btn{font:15px var(--f-body);color:var(--bone);background:var(--ash-2);border:1px solid var(--line);padding:7px 12px;cursor:pointer;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--gold)}
+button.main{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:500}
+button.main:hover{filter:brightness(1.08)}
+button.warn{border-color:var(--ember);color:var(--ember)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#120f0c}
+.bar .title{font-family:var(--f-display);font-size:22px;margin-right:10px;letter-spacing:.04em}
+.bar .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.bar .grow{flex:1}
+.status{font:13px var(--f-mono);color:var(--muted)}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.dirty{color:var(--ember)}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.log{position:fixed;right:16px;bottom:16px;max-width:min(560px,90vw);max-height:50vh;overflow:auto;background:var(--ash);border:1px solid var(--line);padding:12px 14px;font:12.5px/1.5 var(--f-mono);white-space:pre-wrap;z-index:50;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.log .x{position:sticky;top:0;float:right;margin:-4px -6px 0 8px;padding:2px 8px}

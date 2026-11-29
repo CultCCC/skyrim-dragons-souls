@@ -1,0 +1,106 @@
+
+<!-- SDS site editor (injected only by tools/editor.py, never published) -->
+<link rel="stylesheet" href="/editor.css">
+<style>
+[data-edit]{outline:1px dashed transparent;outline-offset:3px;border-radius:2px;cursor:text;transition:outline-color .15s}
+[data-edit]:hover{outline-color:rgba(207,168,104,.55)}
+[data-edit]:focus{outline:2px solid var(--ember);background:rgba(226,132,63,.08)}
+.ed-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;
+  background:#120f0c;border:1px solid var(--gold-dim);padding:8px 10px;box-shadow:0 12px 40px rgba(0,0,0,.7);max-width:calc(100vw - 24px);font-family:var(--f-body)}
+.ed-bar .hint{color:var(--muted);font-size:14px;padding:0 6px}
+.ed-add{display:flex;justify-content:flex-start;margin-top:22px}
+.ed-add button{border-style:dashed;color:var(--muted)}
+.ed-del{position:absolute;top:8px;right:8px;z-index:2}
+figure.site-media{position:relative}
+</style>
+<div class="ed-bar" data-ed>
+  <a class="btn" href="/">←</a>
+  <span class="hint">Кликни по тексту и правь. Enter — закончить строку.</span>
+  <span class="status" id="ed-st"></span>
+  <button class="main" id="ed-save" title="Ctrl+S">Сохранить</button>
+</div>
+<input type="file" id="ed-file" accept=".webp,.png,.jpg,.jpeg,.gif,.webm,.mp4" hidden data-ed>
+<script>
+(function(){
+  var START='<!--EDIT-START-->',END='<!--EDIT-END-->';
+  var st=document.getElementById('ed-st'),changed=false,target=null;
+  function status(t,c){st.textContent=t;st.className='status '+(c||'')}
+  function skip(el){return el.closest('script,style,svg,canvas,.lang,[data-ed],.release .count')}
+  function markEditable(root){
+    root.querySelectorAll('*').forEach(function(el){
+      if(skip(el)||el.closest('[data-edit]'))return;
+      for(var n=el.firstChild;n;n=n.nextSibling){
+        if(n.nodeType===3&&n.nodeValue.trim()){el.setAttribute('data-edit','');el.contentEditable='true';el.spellcheck=true;return}
+      }
+    });
+  }
+  function region(){
+    // everything between the markers lives directly in <body>
+    return Array.prototype.filter.call(document.body.children,function(e){return !e.hasAttribute('data-ed')&&e.tagName!=='SCRIPT'&&e.tagName!=='LINK'&&e.tagName!=='STYLE'&&e.tagName!=='INPUT'});
+  }
+  region().forEach(markEditable);
+
+  // section media buttons
+  function addMediaButtons(){
+    document.querySelectorAll('section.s > .wrap').forEach(function(w){
+      var d=document.createElement('div');d.className='ed-add';d.setAttribute('data-ed','');
+      var b=document.createElement('button');b.textContent='+ Картинка или видео в этот раздел';d.appendChild(b);
+      b.onclick=function(){target=w;document.getElementById('ed-file').click()};
+      w.appendChild(d);
+    });
+    document.querySelectorAll('figure.site-media').forEach(addDel);
+  }
+  function addDel(fig){
+    var x=document.createElement('button');x.className='ed-del';x.textContent='✕ Убрать';x.setAttribute('data-ed','');
+    x.onclick=function(){fig.remove();touch()};fig.appendChild(x);
+  }
+  addMediaButtons();
+  document.getElementById('ed-file').onchange=async function(){
+    var f=this.files[0];this.value='';if(!f||!target)return;status('загружаю '+f.name+'…');
+    try{var r=await fetch('/api/upload?target=site&name='+encodeURIComponent(f.name),{method:'POST',body:f});
+      var t=await r.text();if(!r.ok){status(t,'bad');return}
+      var j=JSON.parse(t),fig=document.createElement('figure');fig.className='site-media';
+      var isV=/\.(webm|mp4)$/i.test(j.name);
+      var m=document.createElement(isV?'video':'img');m.setAttribute('src',j.path);
+      if(isV){['autoplay','muted','loop','playsinline'].forEach(function(a){m.setAttribute(a,'')});m.muted=true;m.play&&m.play()}else{m.setAttribute('alt','');m.setAttribute('loading','lazy')}
+      var cap=document.createElement('figcaption');cap.textContent='Подпись';
+      fig.appendChild(m);fig.appendChild(cap);
+      target.insertBefore(fig,target.querySelector(':scope > .ed-add'));
+      markEditable(fig);cap.setAttribute('data-edit','');cap.contentEditable='true';addDel(fig);touch();
+      status('картинка добавлена, не забудь сохранить','dirty');
+    }catch(e){status('не загрузилось','bad')}
+  };
+
+  function touch(){changed=true;status('есть несохранённые правки','dirty')}
+  document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('[data-edit]'))touch()});
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();save();return}
+    if(e.key==='Enter'&&e.target.closest&&e.target.closest('[data-edit]')){e.preventDefault();e.target.blur()}
+  });
+  document.addEventListener('paste',function(e){
+    if(!(e.target.closest&&e.target.closest('[data-edit]')))return;
+    e.preventDefault();var t=(e.clipboardData||window.clipboardData).getData('text/plain').replace(/\s*\n\s*/g,' ');
+    document.execCommand('insertText',false,t);
+  });
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');
+    if(a&&!a.closest('[data-ed]')&&a.closest('[data-edit],a')&&a.getAttribute('href')&&a.getAttribute('href').charAt(0)!=='#'){e.preventDefault()}},true);
+  window.addEventListener('beforeunload',function(e){if(changed){e.preventDefault();e.returnValue=''}});
+
+  async function save(){
+    var c=document.body.cloneNode(true);
+    c.querySelectorAll('[data-ed]').forEach(function(e){e.remove()});
+    c.querySelectorAll('[data-edit]').forEach(function(e){e.removeAttribute('data-edit');e.removeAttribute('contenteditable');e.removeAttribute('spellcheck')});
+    c.querySelectorAll('canvas#embers').forEach(function(e){e.removeAttribute('width');e.removeAttribute('height')});
+    var cd=c.querySelector('#countdown');if(cd)cd.textContent='';
+    c.querySelectorAll('video').forEach(function(v){v.removeAttribute('style')});
+    var h=c.innerHTML,a=h.indexOf(START),b=h.indexOf(END);
+    if(a<0||b<0){status('не нашёл границы страницы, не сохранилось','bad');return}
+    var body=h.slice(a+START.length,b);
+    try{var r=await fetch('/api/site',{method:'POST',body:body});var t=await r.text();
+      if(r.ok){changed=false;status('сохранено','ok')}else status('не сохранилось: '+t,'bad')}
+    catch(e){status('редактор не отвечает, не сохранилось','bad')}
+  }
+  document.getElementById('ed-save').onclick=save;
+  status('правок нет');
+})();
+</script>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Редактор сайта SDS</title>
+<link rel="icon" href="/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="/editor.css">
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 60px;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--f-display);font-weight:400;font-size:44px;margin:0}
+.lead{color:var(--muted);margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);background:var(--ash);text-decoration:none;color:var(--bone)}
+a.card:hover{border-color:var(--gold)}
+a.card b{font-family:var(--f-display);font-weight:400;font-size:28px;color:var(--gold)}
+a.card span{color:var(--muted)}
+.pub{border:1px solid var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.pub h2{font-family:var(--f-display);font-weight:400;font-size:26px;margin:0}
+.pub p{margin:0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Редактор сайта SDS</h1>
+    <p class="lead">Всё правится у тебя на компьютере. Игроки увидят изменения только после кнопки «Опубликовать».</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="/site"><b>Сайт</b><span>Кликаешь по любому тексту на странице и правишь его. Языки RU и EN переключаются кнопкой вверху.</span></a>
+    <a class="card" href="/pn"><b>Патчноуты</b><span>Текст слева, готовая страница справа. Кнопки для картинок, видео, таблиц и списков.</span></a>
+  </div>
+  <div class="pub">
+    <h2>Опубликовать</h2>
+    <p>Собирает сайт и отправляет его на GitHub. Через минуту он обновится по адресу <a href="https://cultccc.github.io/skyrim-dragons-souls/" target="_blank" rel="noopener">cultccc.github.io/skyrim-dragons-souls</a>.</p>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="withPn"> вместе с патчноутами</label>
+      <button class="main" id="publish">Опубликовать</button>
+      <span class="status" id="st"></span>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('publish').onclick=async function(){
+  var b=this,st=document.getElementById('st');b.disabled=true;st.className='status';st.textContent='Собираю и отправляю…';
+  try{var r=await fetch('/api/publish',{method:'POST',body:JSON.stringify({patchnotes:document.getElementById('withPn').checked})});
+    var t=await r.text();st.className='status '+(r.ok?'ok':'bad');st.textContent=r.ok?'Готово. Сайт обновится примерно через минуту.':'Ошибка, подробности ниже.';
+    var d=document.createElement('div');d.className='log';d.innerHTML='<button class="x">✕</button>';d.appendChild(document.createTextNode(t));d.querySelector('.x').onclick=function(){d.remove()};document.body.appendChild(d);
+  }catch(e){st.className='status bad';st.textContent='Редактор не отвечает. Окно редактора закрыто?'}
+  b.disabled=false;
+};
+</script>
+</body>
+</html>

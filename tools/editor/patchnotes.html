@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Патчноуты · редактор SDS</title>
+<link rel="icon" href="/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="/editor.css">
+<style>
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.panes{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:0}
+@media (max-width:900px){.panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+.src{position:relative;min-height:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+textarea{flex:1;width:100%;resize:none;border:0;background:#0b0a08;color:var(--bone);font:14.5px/1.65 var(--f-mono);padding:16px 18px;tab-size:2;outline:none}
+.src.drop::after{content:"Отпусти файл, чтобы вставить";position:absolute;inset:8px;border:2px dashed var(--ember);display:grid;place-items:center;font-family:var(--f-display);font-size:26px;color:var(--ember);background:rgba(14,12,10,.85);pointer-events:none}
+iframe{width:100%;height:100%;border:0;background:var(--ink)}
+.help{position:fixed;left:16px;bottom:16px;width:min(470px,92vw);background:var(--ash);border:1px solid var(--line);padding:14px 18px;font-size:14.5px;z-index:40;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.help h3{font-family:var(--f-display);font-weight:400;font-size:22px;margin:0 0 8px;color:var(--gold)}
+.help table{border-collapse:collapse;width:100%}
+.help td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.help td:first-child{font:13px var(--f-mono);color:var(--gold);white-space:nowrap}
+.help .x{float:right}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="btn" href="/" title="К началу">←</a>
+  <span class="title">Патчноуты</span>
+  <button data-act="bold" title="Выделить жирным (Ctrl+B)"><b>Ж</b></button>
+  <button data-act="h2" title="Новый раздел, попадает в оглавление слева">Раздел</button>
+  <button data-act="h3" title="Подраздел">Подраздел</button>
+  <button data-act="li" title="Пункт списка">• Пункт</button>
+  <button data-act="li2" title="Вложенный пункт">◦ Вложенный</button>
+  <button data-act="table" title="Вставить таблицу">Таблица</button>
+  <button data-act="media" title="Картинка, гифка или видео с компьютера. Можно просто перетащить файл в текст">Картинка / видео</button>
+  <button data-act="todo" title="Пометка «в работе»">«в работе»</button>
+  <span class="sep"></span>
+  <button data-act="help">Подсказка</button>
+  <span class="grow"></span>
+  <span class="status" id="st">загружаю…</span>
+  <button class="main" id="save" title="Ctrl+S">Сохранить</button>
+</div>
+<div class="panes">
+  <div class="src" id="src"><textarea id="md" spellcheck="true" lang="ru" aria-label="Текст патчноутов"></textarea></div>
+  <iframe id="pv" title="Как это будет выглядеть"></iframe>
+</div>
+<input type="file" id="file" multiple accept=".webp,.png,.jpg,.jpeg,.gif,.webm,.mp4">
+<div class="help" id="help" hidden>
+  <button class="x" id="helpX">✕</button>
+  <h3>Как писать</h3>
+  <table>
+    <tr><td>## Бой</td><td>раздел, появится в оглавлении слева</td></tr>
+    <tr><td>### Криты</td><td>подраздел</td></tr>
+    <tr><td>- текст</td><td>пункт списка; два пробела в начале делают его вложенным</td></tr>
+    <tr><td>**текст**</td><td>жирный</td></tr>
+    <tr><td>![подпись](media/x.webp)</td><td>картинка, гифка или видео; подпись можно оставить пустой</td></tr>
+    <tr><td>| A | B |</td><td>таблица: первая строка — заголовки, вторая — |---|---|</td></tr>
+    <tr><td>&gt; текст</td><td>выделенная цитата</td></tr>
+    <tr><td>[ДОПОЛНИТЬ]</td><td>серая плашка «в работе»</td></tr>
+    <tr><td>**Копьё:** …</td><td>оружие в начале пункта получает свой цвет из HUD</td></tr>
+  </table>
+</div>
+<script>
+(function(){
+  var ta=document.getElementById('md'),pv=document.getElementById('pv'),st=document.getElementById('st');
+  var saved='',timer=null,busy=false,again=false;
+  function status(t,c){st.textContent=t;st.className='status '+(c||'')}
+  function dirty(){return ta.value!==saved}
+  function mark(){if(dirty())status('есть несохранённые правки','dirty');else status('сохранено','ok')}
+
+  async function render(){
+    if(busy){again=true;return}busy=true;
+    try{
+      var y=0;try{y=pv.contentWindow.scrollY}catch(e){}
+      var r=await fetch('/api/render',{method:'POST',body:ta.value});
+      var html=await r.text();
+      if(!r.ok){status('ошибка превью: '+html,'bad')}else{
+        pv.onload=function(){try{var d=pv.contentDocument;d.querySelectorAll('.reveal').forEach(function(e){e.classList.remove('pre')});
+          d.documentElement.classList.remove('js');pv.contentWindow.scrollTo(0,y)}catch(e){}};
+        pv.srcdoc=html.replace('<head>','<head><style>.reveal{transition:none!important}</style>');
+      }
+    }catch(e){status('редактор не отвечает','bad')}
+    busy=false;if(again){again=false;render()}
+  }
+  function soon(){clearTimeout(timer);timer=setTimeout(render,500);mark()}
+
+  async function save(){
+    try{var r=await fetch('/api/md',{method:'POST',body:ta.value});
+      if(r.ok){saved=ta.value;mark()}else status('не сохранилось: '+await r.text(),'bad')}
+    catch(e){status('редактор не отвечает, не сохранилось','bad')}
+  }
+
+  // text helpers
+  function lineStart(pos){return ta.value.lastIndexOf('\n',pos-1)+1}
+  function replaceRange(a,b,text,selA,selB){
+    ta.focus();ta.setSelectionRange(a,b);
+    if(!document.execCommand('insertText',false,text)){ta.setRangeText(text,a,b,'end')}
+    if(selA!=null)ta.setSelectionRange(selA,selB);soon();
+  }
+  function wrap(left,right,ph){
+    var a=ta.selectionStart,b=ta.selectionEnd,sel=ta.value.slice(a,b)||ph;
+    replaceRange(a,b,left+sel+right,a+left.length,a+left.length+sel.length);
+  }
+  function prefixLine(pre){
+    var a=lineStart(ta.selectionStart),e=ta.value.indexOf('\n',ta.selectionStart);if(e<0)e=ta.value.length;
+    var line=ta.value.slice(a,e).replace(/^\s*(#{1,3} |[-*] )?/,'');
+    replaceRange(a,e,pre+line,a+pre.length,a+pre.length+line.length);
+  }
+  function insertBlock(text){
+    var p=ta.selectionEnd,ls=lineStart(p),e=ta.value.indexOf('\n',p);if(e<0)e=ta.value.length;
+    var cur=ta.value.slice(ls,e),ind='';
+    var m=cur.match(/^(\s*)[-*] /);if(m)ind=m[1]+'  ';
+    var block=text.split('\n').map(function(l){return l?ind+l:l}).join('\n');
+    var pre=cur.trim()?(ind?'\n':'\n\n'):'',post=ind?'\n':'\n\n';
+    var end=e+pre.length+block.length;
+    replaceRange(e,e,pre+block+post,end,end);
+  }
+
+  async function upload(files){
+    var lines=[];
+    for(var i=0;i<files.length;i++){
+      var f=files[i];status('загружаю '+f.name+'…');
+      try{var r=await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});
+        var t=await r.text();if(!r.ok){status(f.name+': '+t,'bad');continue}
+        var j=JSON.parse(t);lines.push('!['+''+']('+j.path+')');
+      }catch(e){status('не загрузилось: '+f.name,'bad')}
+    }
+    if(lines.length){
+      insertBlock(lines.join('\n'));
+      // put the cursor into the first caption
+      var pos=ta.value.lastIndexOf('![]('+lines[0].slice(4),ta.selectionEnd);if(pos>=0)ta.setSelectionRange(pos+2,pos+2);
+      status('вставлено: '+lines.length+'. Впиши подпись в квадратные скобки','ok');
+    }
+  }
+
+  var acts={
+    bold:function(){wrap('**','**','текст')},
+    h2:function(){prefixLine('## ')},
+    h3:function(){prefixLine('### ')},
+    li:function(){prefixLine('- ')},
+    li2:function(){prefixLine('  - ')},
+    todo:function(){wrap('','[ДОПОЛНИТЬ]','')},
+    table:function(){insertBlock('| Колонка 1 | Колонка 2 | Колонка 3 |\n|---|---|---|\n| текст | текст | текст |\n| текст | текст | текст |')},
+    media:function(){document.getElementById('file').click()},
+    help:function(){var h=document.getElementById('help');h.hidden=!h.hidden}
+  };
+  document.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){acts[b.dataset.act]()})});
+  document.getElementById('helpX').onclick=function(){document.getElementById('help').hidden=true};
+  document.getElementById('file').onchange=function(){upload(this.files);this.value=''};
+  document.getElementById('save').onclick=save;
+  ta.addEventListener('input',soon);
+  ta.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();save()}
+    else if((e.ctrlKey||e.metaKey)&&e.code==='KeyB'){e.preventDefault();acts.bold()}
+    else if(e.key==='Tab'){e.preventDefault();var a=lineStart(ta.selectionStart);
+      if(e.shiftKey){if(ta.value.slice(a,a+2)==='  ')replaceRange(a,a+2,'',Math.max(a,ta.selectionStart-2),Math.max(a,ta.selectionStart-2))}
+      else{var p=ta.selectionStart;replaceRange(a,a,'  ',p+2,p+2)}}
+  });
+  // drag & drop files
+  var src=document.getElementById('src');
+  src.addEventListener('dragover',function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types,'Files')>=0){e.preventDefault();src.classList.add('drop')}});
+  src.addEventListener('dragleave',function(e){if(e.target===src||e.target===ta)src.classList.remove('drop')});
+  src.addEventListener('drop',function(e){if(e.dataTransfer.files.length){e.preventDefault();src.classList.remove('drop');upload(e.dataTransfer.files)}});
+  ta.addEventListener('paste',function(e){var f=e.clipboardData&&e.clipboardData.files;if(f&&f.length){e.preventDefault();upload(f)}});
+  window.addEventListener('beforeunload',function(e){if(dirty()){e.preventDefault();e.returnValue=''}});
+
+  fetch('/api/md').then(function(r){return r.text()}).then(function(t){ta.value=saved=t;mark();render()})
+    .catch(function(){status('редактор не отвечает','bad')});
+})();
+</script>
+</body>
+</html>

@@ -54,6 +54,10 @@ def inline(t):
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
+    t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', lambda m: (
+        f'<video class="inl" src="{m.group(2)}" autoplay muted loop playsinline aria-label="{m.group(1)}"></video>'
+        if m.group(2).lower().endswith(VIDEO) else
+        f'<img class="inl" src="{m.group(2)}" alt="{m.group(1)}" loading="lazy">'), t)
     t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
     t = t.replace('[ДОПОЛНИТЬ]', '<span class="todo">в работе</span>')
     return t
@@ -109,6 +113,29 @@ def render_md(md):
                 continue
             flush_para(); close_lists()
             out.append('<blockquote class="reveal">' + inline(txt) + '</blockquote>')
+            continue
+        if s.startswith('|') and i + 1 < len(lines) and re.fullmatch(r'\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?', lines[i + 1].strip()):
+            flush_para(); close_lists()
+
+            def cells(row):
+                row = row.strip()
+                if row.startswith('|'):
+                    row = row[1:]
+                if row.endswith('|'):
+                    row = row[:-1]
+                return [c.strip() for c in row.split('|')]
+            head = cells(s); i += 2
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                rows.append(cells(lines[i])); i += 1
+            t = ['<div class="tbl reveal"><table><thead><tr>']
+            t += [f'<th>{inline(c)}</th>' for c in head]
+            t.append('</tr></thead><tbody>')
+            for r in rows:
+                r = (r + [''] * len(head))[:len(head)]
+                t.append('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>')
+            t.append('</tbody></table></div>')
+            out.append(''.join(t))
             continue
         if s == '---':
             flush_para(); close_lists(); i += 1; continue
@@ -225,6 +252,13 @@ blockquote{margin:0 0 16px;padding:12px 18px;border-left:3px solid var(--gold);b
 figure.media{margin:18px 0 22px;border:1px solid var(--line);background:var(--ash);padding:6px}
 figure.media img,figure.media video{display:block;width:100%;height:auto;max-width:100%}
 figure.media figcaption{font-size:15px;color:var(--muted);padding:8px 6px 4px;font-style:italic}
+.tbl{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line)}
+.tbl table{border-collapse:collapse;width:100%;font-size:16.5px}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;background:var(--ash)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td{color:var(--bone);font-variant-numeric:tabular-nums}
+img.inl,video.inl{display:block;max-width:100%;height:auto;margin:6px 0;border:1px solid var(--line)}
 .end{margin-top:24px;padding:20px 22px;border:1px solid var(--ember);background:linear-gradient(90deg,rgba(226,132,63,.12),transparent 70%);font-family:var(--f-display);font-size:24px}
 footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
@@ -266,8 +300,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">')
 
 
-def build_patchnotes():
-    md = open(CHANGELOG_MD, encoding='utf-8').read()
+def patchnotes_page(md):
+    """Return (html, version, toc, missing) for a changelog markdown string."""
     title, toc, body, missing = render_md(md)
     m_date = re.search(r'\*\*Дата выхода:\*\*\s*([^\n]+)', md)
     date = m_date.group(1).strip() if m_date else ''
@@ -294,6 +328,12 @@ def build_patchnotes():
             '<span><a href="https://discord.gg/3CnkuDwNAS" target="_blank" rel="noopener">Discord</a> · '
             '<a href="https://boosty.to/cultskyrim" target="_blank" rel="noopener">Boosty</a></span></div></footer>\n'
             '<script>' + PN_JS + '</script>\n</body>\n</html>\n')
+    return page, ver, toc, missing
+
+
+def build_patchnotes():
+    md = open(CHANGELOG_MD, encoding='utf-8').read()
+    page, ver, toc, missing = patchnotes_page(md)
     d = os.path.join(OUT, 'patchnotes')
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
@@ -327,6 +367,9 @@ def build_site(with_pn):
             '</head>\n<body>\n' + src + '\n</body>\n</html>\n')
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
     shutil.copy2(os.path.join(ROOT, 'logo.webp'), os.path.join(OUT, 'logo.webp'))
+    site_media = os.path.join(ROOT, 'media')
+    if os.path.isdir(site_media):
+        shutil.copytree(site_media, os.path.join(OUT, 'media'), dirs_exist_ok=True)
 
 
 def main():
