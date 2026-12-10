@@ -323,7 +323,7 @@ def patchnotes_page(md):
             f'<meta name="description" content="Что нового в Skyrim Dragons Souls {html.escape(ver)}">\n'
             + FONTS + '<style>' + PN_CSS + '</style>\n</head>\n<body>\n'
             '<header class="top"><div class="wrap"><a class="mark" href="../">S<b>·</b>D<b>·</b>S</a>'
-            '<a class="back" href="../">← На сайт</a></div></header>\n'
+            '</div></header>\n'
             '<div class="hero"><canvas id="embers" aria-hidden="true"></canvas><div class="wrap">'
             '<span class="k">Патчноуты</span>'
             f'<h1>{inline(ver)}</h1>'
