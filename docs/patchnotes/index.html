@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="../logo.webp">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Патчноуты 0.6 Beta · Skyrim Dragons Souls</title>
+<meta name="description" content="Что нового в Skyrim Dragons Souls 0.6 Beta">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{--ink:#0e0c0a;--ash:#18140f;--ash-2:#221c15;--bone:#eadfc8;--muted:#a39580;--gold:#cfa868;--gold-dim:#8a6e43;--ember:#e2843f;--line:rgba(207,168,104,.22);
+--w-spear:#5c9cf0;--w-battleaxe:#e0483c;--w-katana:#b3202d;--w-dagger:#6fd3ff;--w-ugs:#e8c15a;--w-mace:#a9bccf;--w-axe:#f0a23a;--w-rapier:#b07ef0;--w-sword:#cfa868;--w-greatsword:#cfa868;--w-warhammer:#cfa868;
+--f-display:"Forum","Cormorant Garamond",Georgia,serif;--f-body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:rgba(14,12,10,.92)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(14,12,10,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+.mark{font-family:var(--f-display);font-size:22px;color:var(--bone);text-decoration:none;letter-spacing:.14em}
+.mark b{color:var(--gold);font-weight:400}
+header.top .back{margin-left:auto;color:var(--muted);text-decoration:none;font-size:15px}
+header.top .back:hover{color:var(--bone)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 55% 80% at 50% 100%,rgba(226,132,63,.22),transparent 70%),var(--ink)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;padding-block:56px 48px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.hero .k{font-family:var(--f-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+.hero h1{font-size:clamp(40px,7vw,76px);line-height:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--f-mono);font-size:14px;color:var(--muted);letter-spacing:.04em}
+.hero .meta strong{color:var(--gold);font-weight:500}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:48px 80px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:24px}}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+nav.toc a{color:var(--muted);text-decoration:none;font-size:15.5px;padding:5px 0 5px 16px;margin-left:-1px;border-left:2px solid transparent;transition:color .2s,border-color .2s}
+nav.toc a:hover{color:var(--bone)}
+nav.toc a.on{color:var(--bone);border-left-color:var(--ember)}
+@media (max-width:900px){nav.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;border-left:0}nav.toc a{border:1px solid var(--line);padding:4px 10px;margin:0;font-size:14px}nav.toc a.on{border-color:var(--ember)}}
+article{min-width:0;max-width:780px}
+section.pn{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+section.pn:last-child{border-bottom:0}
+section.pn h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:22px;display:flex;align-items:center;gap:16px}
+section.pn h2::before{content:"";width:10px;height:10px;flex:none;transform:rotate(45deg);background:var(--ember);box-shadow:0 0 12px var(--ember)}
+h3{font-size:26px;color:var(--gold);margin:34px 0 12px;scroll-margin-top:80px}
+h4{font-family:var(--f-display);font-weight:400;font-size:21px;color:var(--bone);margin:26px 0 10px;scroll-margin-top:80px}
+article p{margin:0 0 14px;color:var(--bone)}
+article p.cont{color:var(--muted);margin:8px 0 0}
+article ul{margin:0 0 16px;padding-left:22px}
+article ul ul{margin:6px 0 4px}
+article li{margin:6px 0;color:var(--bone)}
+article li::marker{color:var(--gold-dim)}
+article ul ul li{color:#d4c8b0;font-size:17px}
+article strong{color:#f5ecd9;font-weight:700}
+article code{font-family:var(--f-mono);font-size:.84em;color:var(--gold);background:var(--ash);padding:1px 5px;border:1px solid var(--line)}
+li.wpn{list-style:none;margin-left:-22px;padding:10px 0 10px 16px;border-left:3px solid var(--c)}
+li.wpn>strong:first-child{color:var(--c)}
+.todo{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--gold-dim);padding:1px 7px;white-space:nowrap}
+blockquote{margin:0 0 16px;padding:12px 18px;border-left:3px solid var(--gold);background:var(--ash);color:var(--bone)}
+figure.media{margin:18px 0 22px;border:1px solid var(--line);background:var(--ash);padding:6px}
+figure.media img,figure.media video{display:block;width:100%;height:auto;max-width:100%}
+figure.media figcaption{font-size:15px;color:var(--muted);padding:8px 6px 4px;font-style:italic}
+.tbl{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line)}
+.tbl table{border-collapse:collapse;width:100%;font-size:16.5px}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500;background:var(--ash)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td{color:var(--bone);font-variant-numeric:tabular-nums}
+img.inl,video.inl{display:block;max-width:100%;height:auto;margin:6px 0;border:1px solid var(--line)}
+.tbl td{width:33.3%}
+.tbl tr:has(> td > img.inl:only-child) td{width:auto}
+.tbl tr:has(> td > img.inl:only-child) td:first-child{width:96px}
+.tbl tr:has(> td > img.inl:only-child) td:nth-child(2){width:24%}
+.tbl td img.inl{width:72px;max-width:72px;border:0;background:transparent;margin:0 0 8px}
+.end{margin-top:24px;padding:20px 22px;border:1px solid var(--ember);background:linear-gradient(90deg,rgba(226,132,63,.12),transparent 70%);font-family:var(--f-display);font-size:24px}
+footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.reveal{transition:opacity .6s ease,transform .6s ease}
+.js .reveal.pre{opacity:0;transform:translateY(14px)}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none}.js .reveal.pre{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../">S<b>·</b>D<b>·</b>S</a><a class="back" href="../">← На сайт</a></div></header>
+<div class="hero"><canvas id="embers" aria-hidden="true"></canvas><div class="wrap"><span class="k">Патчноуты</span><h1>0.6 Beta</h1><div class="meta"><span>Дата выхода <strong>12 декабря 2026</strong></span><span>Skyrim Dragons Souls</span></div></div></div>
+<div class="wrap layout"><nav class="toc" aria-label="Разделы"><a href="#краткая-сводка">Краткая сводка</a>
+<a href="#начало-игры-и-мир">Начало игры и мир</a>
+<a href="#бой">Бой</a>
+<a href="#противники">Противники</a>
+<a href="#интерфейс">Интерфейс</a>
+<a href="#установка-и-техническое">Установка и техническое</a></nav><article>
+<section class="pn" id="краткая-сводка"><h2 class="reveal">Краткая сводка</h2>
+<ul class="reveal">
+<li><strong>Новый интерфейс:</strong> перк-меню, доски контрактов, закалка оружия и другое
+</li>
+<li><strong>Обновленная боевая система:</strong> обновленные и доведенные до ума механики Poise, Timeblock, система брони и резистов. Новейший фреймворк уворотов от Newrite (на данный момент лучшие увороты в индустрии). Небольшие приятные визуальные мелочи по типу блендинга при выходе из атак.
+</li>
+<li><strong>Обновленные ветки перков для всех видов оружия:</strong> ветки перков поощряющие агрессивный вид геймплея и комбинации различных видов атак
+</li>
+<li><strong>Драконье пламя:</strong> костры в стиле Souls с отдыхом, путешествиями и сохранением.
+</li>
+<li><strong>Переработка противников:</strong> перебалансировка практически всех видов противников в игре, чистка игры от SIC
+</li>
+<li><strong>Контракты:</strong> обновленные квесты на охоту за головами, постепенно открывающие специальные квесты или зачистку особых локаций.
+</li>
+<li><strong>Новая система зачарования (часть 1):</strong> сплит урона, скейлинг оружия и статус эффекты.
+</li>
+<li><strong>Обновленная система веры в Аэдра и Даэдра:</strong> Свои ветки перков и меню молитвы с переработанными бонусами
+</li>
+<li><strong>Обновленный старт игры и хаб:</strong> выбор класса персонажа, обновленные обучающие подсказки, новый стартовый босс, озвучка персонажей в хабе. Алхимик стал новым торговцем, продающим особые эликсиры за специальную валюту
+</li>
+<li><strong>Полная поддежка геймпада и изменения всего управления прямо в игре:</strong> больше не нужно менять INI файлы что бы перебиндить кнопки уворота, все настраивается прямо в игре. Геймпад так же полностью поддерживается для игры.
+</li></ul>
+</section>
+<section class="pn" id="начало-игры-и-мир"><h2 class="reveal">Начало игры и мир</h2>
+<h3 class="reveal" id="новое-начало-вспомнить-все">Новое начало: «Вспомнить все.»</h3>
+<ul class="reveal">
+<li>При создании персонажа теперь вы можете выбрать его предысторию, какая вам больше по душе. Предыстория влияет на начальное снаряжение и 1 начальный перк. Теперь не надо подбирать кучу вещей со столов и сундуков. После выбора предыстории вы так же можете выбрать 1 из 3 сложностей игры, а так же выбрать модификатор "Темная душа".
+</li>
+<li>"Темная душа" - специальный модификатор сложности.
+<ul>
+<li>сохраняться можно только у "Драконьего пламени";
+</li>
+<li>быстрое перемещение по карте закрыто, путешествовать можно только между кострами;
+</li>
+<li>прокачиваться можно только у "Драконьего пламени";
+</li>
+<li>Заряды зелий восполняются только у "Драконьего пламени"
+</li>
+<li>Исходящий урон режется на 50%
+</li>
+<li>Входящий урон режима сложности "Довакин"
+</li></ul>
+</li>
+<li>Алхимик хаба и переделка механики рунных камней
+<ul>
+<li>теперь рунные камни не повышают вам пассивно заряды зелий и эффектвность фляги, а являются валютой в магазине Алхимика Ариэллы - она продает "Специфические зелья" которые вы найдете только у нее
+</li></ul>
+</li></ul>
+<figure class="media reveal"><img src="media/image_5.png" alt="" loading="lazy" decoding="async"></figure>
+<h3 class="reveal" id="драконье-пламя-костры-отложено-на-ближайший-патч-надо-расставить-около-500-костров">Драконье пламя (костры) - отложено на ближайший патч (надо расставить около 500 костров)</h3>
+<ul class="reveal">
+<li>Костры-контрольные точки в стиле Souls. Пламя нужно сначала зажечь, а у зажжённого можно:
+<ul>
+<li><strong>Отдохнуть:</strong> восстанавливает здоровье, магию, выносливость, энергию и зелья;
+</li>
+<li><strong>Путешествовать</strong> к другим зажжённым кострам: меню разбито по регионам, спутники перемещаются вместе с игроком;
+</li>
+<li>открыть <strong>Навыки</strong>;
+</li>
+<li><strong>Сохраниться.</strong>
+</li></ul>
+</li>
+<li>Пока идёт бой, костёр использовать нельзя.
+</li>
+<li>У некоторых костров есть ограничения: с них можно только прибыть, но не отправиться дальше.
+</li></ul>
+<h3 class="reveal" id="доски-контрактов">Доски контрактов</h3>
+<ul class="reveal">
+<li>Missives полностью переработан и встроен в собственный плагин сборки.
+</li>
+<li>У каждого города своя доска со своим оформлением, и у каждого контракта свой квест.
+</li>
+<li>Новое меню доски (PrismaUI) оформлено под каждый город. Есть кнопка «Взять все» (R).
+</li>
+<li>Награды выдаёт управляющий ярла. Когда основные контракты города закрыты, появляются особые контракты.
+</li>
+<li>Изменен начальный квест - теперь ярл Балгруф сначала попросит вас выполнить заказы с доски контрактов Вайтрана, прежде чем отправлять вас в Ветренный пик.
+</li></ul>
+</section>
+<section class="pn" id="бой"><h2 class="reveal">Бой</h2>
+<h3 class="reveal" id="новая-система-концентрации-poise">Новая система концентрации (Poise)</h3>
+<p class="reveal">Старая система концентрации (Poise) полностью заменена на нашу систему внутри SDSCombat.</p>
+<ul class="reveal">
+<li>Три состояния: <strong>Концентрация → Восстановление → Иммунитет</strong>. 
+<ul>
+<li>Концентрация - полоска здоровья стойкости. Пока она полная вы или враг не оглушаетесь от ударов
+</li>
+<li>Восстановление - состояние когда концентрация выбита. В этот момент любой удар вызывает оглушение.
+</li>
+<li>Иммунитет - состояние когда восстановление закончилось. Короткий период когда любой урон не влияет на полоску концентрации.
+</li></ul>
+</li>
+<li>Блокирование пропускает только часть урона по концентрации. <strong>Парирование</strong> так же пропускает урон по концентрации, но никогда не выбивает вас из стойки. <strong>Идеальное парирование полностью гасит урона по концентрации</strong>
+</li>
+<li>Урон по концентрации зависит от типа оружия: у каждого класса оружия свой урон по пойзу.
+</li>
+<li>В инвентаре вместо веса оружия показан его <strong>урон по концентрации</strong>: и в карточке предмета, и в колонке списка.
+</li></ul>
+<h3 class="reveal" id="sds-sekiro-изменена-механика-парирования">SDS Sekiro - изменена механика парирования</h3>
+<ul class="reveal">
+<li>Что бы не распинаться про техническую часть и как оно все устроено скажу проще. Теперь стало возможным парировать быстрые серии атак противника прямо как в Sekiro
+</li>
+<li>Механика "Отражение" - теперь вы можете отражать смертельные атаки противника (Блок+Атака), по аналогии "Контратаки Микири" или Контратаки из Khazan
+</li></ul>
+<figure class="media reveal"><video src="media/BlockPreliCounter.mp4" autoplay muted loop playsinline preload="metadata" aria-label=""></video></figure>
+<h3 class="reveal" id="криты-в-процентах">Криты в процентах</h3>
+<ul class="reveal">
+<li>Изменена механика критического удара
+</li>
+<li>Крит игрока теперь считается <strong>процентом от удара</strong> (база 50 %), а перки на крит увеличивают этот процент.
+</li>
+<li>При этом сохранена механика что часть удара, которая стала критическим ударом, игнорирует вражескую броню
+</li></ul>
+<h3 class="reveal" id="механика-двойных-боссов">Механика Двойных боссов</h3>
+<ul class="reveal">
+<li>Изменено поведение двойных боссов
+</li>
+<li>Теперь при энкаунтере двойного босса атакует только один босс, второй кружит и ждёт своей очереди. Боссы могут чередовать очередь, а так же иметь механику общего ХП бара.
+</li>
+<li><strong>Братья Голдуры:</strong> финальный бой переделан под эту механику, сражение с братьями Голдурами теперь происходит не по очереди а одновременно, и они делят одну общую полоску здоровья.
+</li></ul>
+<h3 class="reveal" id="оружие-и-перки">Оружие и перки</h3>
+<ul class="reveal">
+<li>У каждого оружия три связанных умения: бафф на последней лёгкой атаке, бафф на последней силовой атаке и особая атака.
+</li>
+<li>В таблицах слева направо: последняя атака лёгкой серии, последняя атака силовой серии и особая атака. Особая атака делается через Shift + силовую атаку и стоит 2 Энергии.
+</li>
+<li><strong>Два оружия:</strong> перки работают и с двумя одноручными. Стиль боя задаёт вид оружия, эффекты — оружие в правой руке.
+</li></ul>
+<div class="tbl reveal"><table><thead><tr><th><strong>Копьё:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><strong>Фаланга.</strong> Последняя лёгкая атака наносится с разворота и полностью игнорирует броню противника. Если игрок в лунной стойке, этот удар становится критическим.</td><td><img class="inl" src="media/hud/hud_spear_lunar.png" alt="" loading="lazy"> <strong>Лунная стойка.</strong> Последняя силовая атака вводит игрока в лунную стойку на 15 секунд. Лунная стойка даёт +5 к восстановлению выносливости в секунду и делает последний удар лёгкой серии критическим.</td><td><strong>Непрерывное наступление.</strong> Копьё наносит три очень быстрых удара подряд.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Секира:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_battleaxe_bleed.png" alt="" loading="lazy"> <strong>Рваные раны.</strong> Последняя лёгкая атака наносится с разворота и вешает на противника кровотечение: 5 урона в секунду в течение 60 секунд. Кровотечения складываются, до 3 одновременно.</td><td><strong>Рваные раны.</strong> Силовые атаки наносят на 10% больше урона за каждое кровотечение на противнике, максимум +30%.</td><td><strong>Кровавая баня.</strong> Особая атака мгновенно снимает с противника все кровотечения и наносит 150 чистого урона за каждое из них.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Огромный двуручный меч:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_ugs_champion_stance.png" alt="" loading="lazy"> <strong>Стойка чемпиона.</strong> Последняя лёгкая атака вводит игрока в стойку чемпиона на 20 секунд. Стойка даёт +25 к концентрации, а третья лёгкая атака становится двойной круговой.</td><td><img class="inl" src="media/hud/hud_ugs_crush.png" alt="" loading="lazy"> <strong>Сокрушение.</strong> В стойке чемпиона открываются двойные круговые силовые атаки. Каждая двойная атака даёт заряд сокрушения, до 3 зарядов на 60 секунд. Каждый заряд позволяет игнорировать 5% брони противника. Двойные атаки расходуют на 30% меньше выносливости.</td><td><strong>Казнь исполина.</strong> Неблокируемый удар сверху, который выпускает волну: 50 урона и ещё по 50 за каждый заряд сокрушения. На 3 зарядах волна наносит критический урон и оглушает противника. Заряды при этом расходуются.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Двуручный меч:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_greatsword_bladestance.png" alt="" loading="lazy"> <strong>Острые клинки.</strong> Последняя лёгкая атака вводит игрока в стойку острых клинков на 20 секунд. Стойка даёт +10% урона и открывает пятую атаку в серии: колющий удар, который всегда критический. Стойку сбивает любое попадание по игроку, кроме парирования.</td><td><img class="inl" src="media/hud/hud_greatsword_sharpen.png" alt="" loading="lazy"> <strong>Заточка.</strong> Силовые атаки становятся двойными. Второй удар даёт заряд заточки на 30 секунд, до 4 зарядов. Каждый заряд увеличивает критический урон на 10%. В стойке острых клинков двойные атаки быстрее.</td><td><strong>Финты и пируэты.</strong> Рывок к противнику и три удара, каждый из которых критический. В стойке острых клинков замах вдвое быстрее.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Молот:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_warhammer_crack.png" alt="" loading="lazy"> <strong>Трещина.</strong> Последняя лёгкая атака оставляет на броне противника трещину. Каждая трещина снижает броню на 50, максимум 3 трещины, все держатся 15 секунд. По противнику со сбитой концентрацией этот удар критический.</td><td><strong>Сокрушитель.</strong> Силовые атаки наносят на 30% больше урона противнику со сбитой концентрацией, а последняя силовая атака по нему критическая.</td><td><img class="inl" src="media/hud/hud_warhammer_resonance.png" alt="" loading="lazy"> <strong>Сейсмический удар.</strong> Каждая последняя атака серии даёт заряд резонанса, до 3 зарядов на 20 секунд. Особая атака расходует их и выпускает волну: 50 урона и ещё по 75 за каждый заряд. На 3 зарядах волна сбивает концентрацию всем противникам вокруг. По противникам со сбитой концентрацией урон двойной и критический.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Рапира:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><strong>Стойка Виртуоза.</strong> Последняя лёгкая атака всегда критическая и восстанавливает часть Энергии.</td><td><img class="inl" src="media/hud/hud_rapier_virtuoso.png" alt="" loading="lazy"> <strong>Виртуоз.</strong> Силовые атаки становятся двойными. Каждое попадание даёт заряд Виртуоза, до 5 зарядов на 60 секунд. Если по игроку попали, он теряет один заряд. Парирование заряд не снимает.</td><td><strong>Элегантная расправа.</strong> Серия из пяти ударов. Если у игрока 5 зарядов Виртуоза, каждый удар серии критический. После атаки заряды сбрасываются.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Катана:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><strong>Кровавый ритм.</strong> Последняя лёгкая атака восстанавливает много Энергии. Если противник под «Реками крови», Энергии восстанавливается ещё больше.</td><td><strong>Кровавый ритм.</strong> Последняя силовая атака критическая. По противнику под «Реками крови» критический урон выше.</td><td><img class="inl" src="media/hud/hud_katana_rivers.png" alt="" loading="lazy"> <strong>Реки крови.</strong> Особая атака вешает на противника кровотечение на 15 секунд. Если за это время нанести ему 7 обычных ударов, кровь взрывается и наносит 400 урона. Не успели — эффект пропадает. С двумя катанами нужно 14 ударов.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Одноручный меч:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_sword_edge.png" alt="" loading="lazy"> <strong>Стойка острия.</strong> Последняя лёгкая атака вводит игрока в стойку острия на 10 секунд. В этой стойке две следующие силовые атаки мечом гарантированно критические.</td><td><img class="inl" src="media/hud/hud_sword_onslaught.png" alt="" loading="lazy"> <strong>Стойка натиска.</strong> Последняя силовая атака вводит игрока в стойку натиска на 10 секунд. В этой стойке лёгкие атаки мечом наносят на 20% больше урона. Обе стойки сбивает любое попадание по игроку, кроме парирования.</td><td><strong>Остриё и натиск.</strong> Рывок к противнику и три удара. Каждая активная стойка добавляет 20% урона. Если активны обе стойки, последний удар оглушает противника. После атаки стойки пропадают.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Топор:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_axe_hunt.png" alt="" loading="lazy"> <strong>Чутьё охотника.</strong> Последняя лёгкая атака наносит в 1,5 раза больше урона, восстанавливает Энергию и даёт заряд охоты, до 3 зарядов. Каждый заряд добавляет +2 к восстановлению выносливости в секунду.</td><td><img class="inl" src="media/hud/hud_axe_mark.png" alt="" loading="lazy"> <strong>Метка охотника.</strong> Последняя силовая атака вешает на противника метку на 20 секунд. Противник с меткой получает на 10% больше урона.</td><td><strong>Кровавая жатва.</strong> Рывок и рубящий удар. На 3 зарядах охоты игрок вместо этого метает топор, и бросок всегда критический. По противнику с меткой атака восстанавливает игроку 125 здоровья, а бросок — 250. Заряды и метка после атаки сбрасываются.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Булава:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_mace_fortress.png" alt="" loading="lazy"> <strong>Крепость.</strong> Последняя лёгкая атака превращается в раскрутку. Каждое попадание раскруткой даёт заряд крепости на 20 секунд, до 5 зарядов, у каждого свой таймер. Каждый заряд даёт +20 к броне.</td><td><strong>Осадный удар.</strong> Последняя силовая атака игнорирует 30% брони противника. По противнику под «Проломом» силовые атаки наносят на 15% больше урона, а последняя из них критическая.</td><td><img class="inl" src="media/hud/hud_mace_breach.png" alt="" loading="lazy"> <strong>Таран.</strong> Особая атака расходует заряды крепости и на 15 секунд снижает броню противника на 100 и ещё на 50 за каждый заряд. Кроме того, на противника на 12 секунд вешается «Пролом». На 5 зарядах удар критический и наносит на 50% больше урона концентрации.</td></tr></tbody></table></div>
+<div class="tbl reveal"><table><thead><tr><th><strong>Кинжал:</strong></th><th></th><th></th></tr></thead><tbody><tr><td><img class="inl" src="media/hud/hud_dagger_superiority.png" alt="" loading="lazy"> <strong>Танец смерти.</strong> Последняя лёгкая атака даёт заряд превосходства на 30 секунд, до 5 зарядов, у каждого свой таймер. Каждый заряд даёт +4% к шансу критического удара и +50% к критическому урону. Работает только с кинжалом.</td><td><strong>Танец смерти.</strong> Силовые атаки наносят на 5% больше урона за каждый заряд превосходства.</td><td><strong>Незримое лезвие.</strong> Отшаг назад и удар в слабое место. Удар всегда критический с +250% к критическому урону. Если противник в этот момент атакует, ещё +250%. После атаки заряды превосходства сбрасываются.</td></tr></tbody></table></div>
+<ul class="reveal">
+<li><strong>Боевой HUD:</strong> у каждого оружия свои виджеты и свой цвет. Стаки на противнике показаны над его полоской, свои — у игрока.
+</li></ul>
+<h3 class="reveal" id="зачарование-оружия-сплит-урона-и-статусы">Зачарование оружия: сплит урона и статусы</h3>
+<p class="reveal">Это первая часть новой системы зачарования. В 0.6 входят сплит урона и статус-эффекты, остальное придёт в следующих патчах.</p>
+<h4 class="reveal" id="сплит-урона">Сплит урона</h4>
+<ul class="reveal">
+<li>Удар зачарованным оружием теперь делится на две части: физический урон и урон стихией. Какая доля уходит в стихию, задаёт зачарование, максимум 70%.
+</li>
+<li>Физическую часть режет броня противника, стихийную — его сопротивление этой стихии. Поэтому против бронированного врага выгоднее стихия, а против врага с сопротивлением огню лучше взять другое оружие.
+</li>
+<li>Стихийный урон растёт от навыка оружия и от навыка школы этой стихии. Насколько сильно растёт от школы, показывает буква зачарования: C, B, A или S. Чем выше буква, тем больше пользы от прокачанной школы.
+</li>
+<li>Школы стихий:
+<ul>
+<li>огонь, мороз и молния — Разрушение;
+</li>
+<li>свет — Восстановление;
+</li>
+<li>поглощение и магия — Изменение;
+</li>
+<li>яд — Алхимия;
+</li>
+<li>захват души — Колдовство;
+</li>
+<li>паралич — Иллюзия;
+</li>
+<li>острота — навык самого оружия.
+</li></ul>
+</li>
+<li>Стихию также усиливают предметы и перки на силу Разрушения и перк на усиление зачарований.
+</li>
+<li>Оружие богов (реликвии) растёт не от школы, а от веры. Перки «Адепт» и «Приверженец» нужного бога под его благословением дают реликвии +10% к доле стихии и поднимают её букву на одну ступень.
+</li>
+<li>На одном оружии может быть до 4 стихий, у каждой своя доля, буква и свой статус.
+</li>
+<li>С двумя оружиями урон стихией ×0,7, а статусы копятся на 35% медленнее.
+</li>
+<li>Обычный блок пропускает стихийный урон и накопление статуса. Своевременный блок и парирование гасят их полностью.
+</li>
+<li>Обычные ванильные зачарования оружия тоже переведены на сплит: огонь, мороз, молния, поглощения, урон магии и запасу сил, захват душ, отпугивание нежити. Страх, изгнание и паралич остались ванильными.
+</li>
+<li>Враги с зачарованным оружием тоже бьют по сплиту, но проще: без навыков и букв.
+</li>
+<li>В карточке предмета урон теперь показан как «физика + стихия». Там же полоска долей, две буквы (навык оружия и школа) и статус, который накладывает оружие.
+</li></ul>
+<figure class="media reveal"><img src="media/ench/split_card_moroz_A.png" alt="Карточка оружия: половина урона уходит в мороз, буква A по Разрушению" loading="lazy" decoding="async"><figcaption>Карточка оружия: половина урона уходит в мороз, буква A по Разрушению</figcaption></figure>
+<figure class="media reveal"><img src="media/ench/split_card_molniya_S.png" alt="Молния с долей 60% и буквой S" loading="lazy" decoding="async"><figcaption>Молния с долей 60% и буквой S</figcaption></figure>
+<h4 class="reveal" id="статусы">Статусы</h4>
+<ul class="reveal">
+<li>Каждый удар стихией заполняет шкалу статуса над полоской здоровья противника. Чем больше доля стихии, тем быстрее она растёт. Силовая атака заполняет шкалу в 1,5 раза быстрее.
+</li>
+<li>Когда шкала заполнена, статус срабатывает. После каждого срабатывания шкала становится длиннее на 35%, максимум в 3 раза. Длина считается одна на противника для всех стихий, поэтому сменой оружия её не обойти.
+</li>
+<li>Если не бить 3 секунды, шкала начинает убывать. Через 20 секунд без ударов она сбрасывается полностью.
+</li>
+<li>У некоторых боссов есть сопротивление статусам: шкала у них длиннее в 1,25–2 раза. Полного иммунитета нет ни у кого.
+</li>
+<li>Враги тоже накладывают статусы на игрока, но слабее: урон по игроку ограничен, а длительность короче.
+</li></ul>
+<div class="tbl reveal"><table><thead><tr><th></th><th>Статус</th><th>Что делает</th></tr></thead><tbody><tr><td><img class="inl" src="media/ench/status_ozhogi_active.png" alt="" loading="lazy"></td><td><strong>Ожоги</strong> (огонь)</td><td>Противник горит 3 секунды и получает 33 урона огнём в секунду.</td></tr><tr><td><img class="inl" src="media/ench/status_obmorozhenie_active.png" alt="" loading="lazy"></td><td><strong>Обморожение</strong> (мороз)</td><td>Ледяная вспышка наносит 75 урона морозом всем врагам рядом и вешает на противника метку на 20 секунд. По противнику с меткой физический урон ×1,2.</td></tr><tr><td><img class="inl" src="media/ench/status_shok_active.png" alt="" loading="lazy"></td><td><strong>Шок</strong> (молния)</td><td>75 урона молнией и пошатывание. Затем разряд перескакивает ещё на двух врагов поблизости с тем же эффектом.</td></tr><tr><td><img class="inl" src="media/ench/status_siyanie_active.png" alt="" loading="lazy"></td><td><strong>Сияние</strong> (свет)</td><td>Владелец оружия лечится на двойной урон светом этого удара, а вокруг противника вспыхивает свет на 30 урона. Нежить и вампиры получают от света больше урона, а вспышка бьёт их вдвое сильнее. Живые получают от света меньше.</td></tr><tr><td><img class="inl" src="media/ench/status_pogloshchenie_active.png" alt="" loading="lazy"></td><td><strong>Поглощение</strong> (Изменение)</td><td>Забирает у противника здоровье, магию и запас сил, каждое на величину физического и магического урона этого удара.</td></tr><tr><td><img class="inl" src="media/ench/status_antimagiya_active.png" alt="" loading="lazy"></td><td><strong>Антимагия</strong> (магия)</td><td>Каждый удар магией выкачивает у противника магию. При срабатывании — 75 урона плюс вся недостающая ему магия, максимум 250.</td></tr><tr><td><img class="inl" src="media/ench/status_dlitelnyy_yad_active.png" alt="" loading="lazy"></td><td><strong>Длительный яд</strong> (яд)</td><td>Каждый удар ядом отравляет на 2 секунды. При срабатывании — 15 урона ядом в секунду в течение 60 секунд и ещё 0,3% от максимального здоровья в секунду. Эту часть сопротивление яду не режет.</td></tr><tr><td><img class="inl" src="media/ench/status_slabost_active.png" alt="" loading="lazy"></td><td><strong>Слабость</strong> (захват души)</td><td>Удар захватывает душу убитой цели. При срабатывании противник на 10 секунд наносит на 20% меньше урона, теряет 150 брони и 50 к сопротивлениям стихиям, магии и яду.</td></tr><tr><td><img class="inl" src="media/ench/status_paralich_active.png" alt="" loading="lazy"></td><td><strong>Паралич</strong> (Иллюзия)</td><td>Пошатывание, которое выбивает противника из блока, а затем паралич на 3 секунды. Доля паралича всегда 20%, навык Иллюзии ускоряет накопление шкалы. Игрока паралич только пошатывает.</td></tr><tr><td><img class="inl" src="media/ench/status_ostrota_active.png" alt="" loading="lazy"></td><td><strong>Острота</strong> (физика)</td><td>Следующий удар в течение 5 секунд гарантированно критический. Доля всегда 20%. По бронированным противникам шкала копится медленнее.</td></tr></tbody></table></div>
+</section>
+<section class="pn" id="противники"><h2 class="reveal">Противники</h2>
+<h3 class="reveal" id="тиры-мобов">Тиры мобов</h3>
+<p class="reveal">Мобы теперь делятся на <strong>5 тиров силы</strong>, и тир зависит от уровня зоны. Разброс уровней внутри одного подземелья больше не бывает диким (раньше в одном логове встречались уровни от 1 до 41).</p>
+<p class="reveal"><strong>Драугры</strong></p>
+<ul class="reveal">
+<li>Разделены на 11 категорий: обычные, огненные, ледяные, грозовые, больные, ассасины, тёмные, некроманты, мумии, изгои, бронированные. У каждой категории есть свои особенности
+</li>
+<li>Добавлены «Усиленные» драугры (воин / командир / военачальник) появляются вместо обычных драугров с шансом 20%. Немного сильнее обычных драгуров (+5 уровней, больше здоровья, больше урона, крупнее моделька).
+</li></ul>
+<p class="reveal"><strong>Бандиты</strong></p>
+<ul class="reveal">
+<li>8 старых тиров сведены в 5: уровни 5 / 12 / 18 / 26 / 35, «Усиленные» +5.
+</li>
+<li>Внешний вид растёт с тиром: мех → ламеллярная → железо → сталь/кольчуга → латы. Маги носят мантии от новичка до мастера.
+</li>
+<li>Урон уравновешен по типу оружия.
+</li>
+<li><strong>Серебряная Рука</strong> использует тиры бандитов и носит свои фракционные комплекты.
+</li>
+<li><strong>Солстхейм:</strong> своя линейка с тира 3 по тир 6: нетч → хитин → костяной панцирь → тяжёлый хитин. (Солстейм все еще не рекомендуем к посещению)
+</li></ul>
+<h3 class="reveal" id="очистка-skyrim-immersive-creatures">Очистка Skyrim Immersive Creatures</h3>
+<ul class="reveal">
+<li>Удалено около 2600 записей SIC: лишние NPC, связанные с ними записи и гибридные квесты встреч.
+</li>
+<li>Архивы SIC пересобраны без мусора: меши 701 → 244 МБ, текстуры 884 → 759 МБ.
+</li></ul>
+</section>
+<section class="pn" id="интерфейс"><h2 class="reveal">Интерфейс</h2>
+<ul class="reveal">
+<li><strong>Новое меню прокачки и перков</strong> Добавлено свое меню прокачки на Prisma UI от StarkMP.
+</li></ul>
+<figure class="media reveal"><img src="media/image_2.png" alt="" loading="lazy" decoding="async"></figure>
+<p class="reveal">Изменена система начисления очков ресурсов перков навыков. Теперь ХП МП И СТ можно качать в любое время как угодно. Новое меню перков разбито на категории, а в самих ветках есть превью того что дает перк.</p>
+<figure class="media reveal"><img src="media/image_3.png" alt="" loading="lazy" decoding="async"></figure>
+<p class="reveal">Более удобная навигация в меню перков и полная поддержка геймпада</p>
+<ul class="reveal">
+<li><strong>Меню кузнеца:</strong>
+<ul>
+<li>Переработана закалка оружия
+</li></ul>
+</li></ul>
+<figure class="media reveal"><img src="media/image_4.png" alt="" loading="lazy" decoding="async"></figure>
+<ul class="reveal">
+<li>Теперь каждое улучшение оружия разбито на 6 уровней, каждый из которых требует своего ресурса - золото и свой "осколок закалки". Осколки можно случайно найти в любых сундуках и гарантированно в спец сундуках с крафтовыми вещами
+</li>
+<li>На точильном камне и верстаке можно бесплатно поднять предмет на первую ступень, нужен только камень. Остальные ступени — только у кузнеца.
+</li></ul>
+</section>
+<section class="pn" id="установка-и-техническое"><h2 class="reveal">Установка и техническое</h2>
+<ul class="reveal">
+<li><strong>Лаунчер SDS:</strong>
+<ul>
+<li>скачивание и установка сборки с графикой или без;
+</li>
+<li>копирование игры из Steam и даунгрейд до 1.5.97;
+</li>
+<li>проверка и восстановление файлов;
+</li>
+<li>запуск игры в один клик.
+<p class="cont">Файлы самой игры лаунчер не распространяет.</p>
+</li></ul>
+</li>
+<li><strong>Две версии сборки:</strong> с графическим пакетом (вместе с DynDOLOD) и облегчённая без него. Лица NPC и нужные текстуры работают в обеих.
+</li></ul>
+</section></article></div>
+<footer><div class="wrap"><span>Skyrim Dragons Souls — фанатская сборка модов.</span><span><a href="https://discord.gg/3CnkuDwNAS" target="_blank" rel="noopener">Discord</a> · <a href="https://boosty.to/cultskyrim" target="_blank" rel="noopener">Boosty</a></span></div></footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // reveal: only blocks that start below the fold get hidden, then fade in
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var vh=window.innerHeight;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add('pre');io.observe(el)}});
+    // TOC highlight
+    var links={};document.querySelectorAll('nav.toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('on');var a=links[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('section.pn').forEach(function(s){so.observe(s)});
+  }
+  // embers
+  var c=document.getElementById('embers');if(!c)return;var x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0,P=[];
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function spawn(p,init){p.x=Math.random()*W;p.y=init?Math.random()*H:H+10;p.r=.6+Math.random()*1.6;p.vy=.2+Math.random()*.6;p.vx=(Math.random()-.5)*.3;p.a=.3+Math.random()*.7;p.ph=Math.random()*6.28;return p}
+  function size(){var r=c.getBoundingClientRect(),was=W;W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);if(!was&&W)P.forEach(function(p){spawn(p,true)})}
+  size();for(var i=0;i<45;i++)P.push(spawn({},true));
+  function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];if(!still){p.y-=p.vy;p.x+=p.vx+Math.sin(t/900+p.ph)*.25;if(p.y<-10)spawn(p,false)}
+    var fl=.6+.4*Math.sin(t/300+p.ph*3),g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
+    g.addColorStop(0,'rgba(255,190,110,'+(p.a*fl)+')');g.addColorStop(.35,'rgba(226,132,63,'+(p.a*fl*.5)+')');g.addColorStop(1,'rgba(226,132,63,0)');
+    x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*5,0,6.283);x.fill()}
+    if(!still)requestAnimationFrame(draw)}
+  window.addEventListener('resize',size);requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

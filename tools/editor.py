@@ -107,9 +107,12 @@ class H(BaseHTTPRequestHandler):
         if p == '/logo.webp':
             return self.file(os.path.join(ROOT, 'logo.webp'))
         if p.startswith('/pn-base/media/') or p.startswith('/media/'):
-            stem, ext = safe_name(p.rsplit('/', 1)[1])
             folder = MEDIA if p.startswith('/pn-base/') else SITE_MEDIA
-            return self.file(os.path.join(folder, stem + ext))
+            rel = p.split('/media/', 1)[1]
+            full = os.path.normpath(os.path.join(folder, rel))
+            if not full.startswith(os.path.normpath(folder) + os.sep):
+                return self.send(403, 'forbidden')
+            return self.file(full)
         if p == '/api/md':
             return self.send(200, open(build.CHANGELOG_MD, encoding='utf-8').read())
         if p == '/api/media':

@@ -139,7 +139,7 @@ def render_md(md):
             continue
         if s == '---':
             flush_para(); close_lists(); i += 1; continue
-        h = re.match(r'^(#{1,3}) (.*)$', s)
+        h = re.match(r'^(#{1,4}) (.*)$', s)
         if h:
             flush_para(); close_lists()
             lvl, txt = len(h.group(1)), h.group(2)
@@ -154,7 +154,8 @@ def render_md(md):
                 section_open = True
             else:
                 sid = slug(txt, used)
-                out.append(f'<h3 class="reveal" id="{sid}">{inline(txt)}</h3>')
+                tag = 'h3' if lvl == 3 else 'h4'
+                out.append(f'<{tag} class="reveal" id="{sid}">{inline(txt)}</{tag}>')
             i += 1; continue
         if img and not m_li:
             flush_para(); close_lists()
@@ -236,6 +237,7 @@ section.pn:last-child{border-bottom:0}
 section.pn h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin-bottom:22px;display:flex;align-items:center;gap:16px}
 section.pn h2::before{content:"";width:10px;height:10px;flex:none;transform:rotate(45deg);background:var(--ember);box-shadow:0 0 12px var(--ember)}
 h3{font-size:26px;color:var(--gold);margin:34px 0 12px;scroll-margin-top:80px}
+h4{font-family:var(--f-display);font-weight:400;font-size:21px;color:var(--bone);margin:26px 0 10px;scroll-margin-top:80px}
 article p{margin:0 0 14px;color:var(--bone)}
 article p.cont{color:var(--muted);margin:8px 0 0}
 article ul{margin:0 0 16px;padding-left:22px}
@@ -259,6 +261,11 @@ figure.media figcaption{font-size:15px;color:var(--muted);padding:8px 6px 4px;fo
 .tbl tr:last-child td{border-bottom:0}
 .tbl td{color:var(--bone);font-variant-numeric:tabular-nums}
 img.inl,video.inl{display:block;max-width:100%;height:auto;margin:6px 0;border:1px solid var(--line)}
+.tbl td{width:33.3%}
+.tbl tr:has(> td > img.inl:only-child) td{width:auto}
+.tbl tr:has(> td > img.inl:only-child) td:first-child{width:96px}
+.tbl tr:has(> td > img.inl:only-child) td:nth-child(2){width:24%}
+.tbl td img.inl{width:72px;max-width:72px;border:0;background:transparent;margin:0 0 8px}
 .end{margin-top:24px;padding:20px 22px;border:1px solid var(--ember);background:linear-gradient(90deg,rgba(226,132,63,.12),transparent 70%);font-family:var(--f-display);font-size:24px}
 footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
